@@ -41,6 +41,9 @@ def _nl(x, n=1):
 
 
 def antwoord(model, systeem, tekst):
+    if "minimale_asdiameter" in systeem or "PARAMETERSET" in systeem:   # het ontwerpspoor (map ontwerpen/)
+        import nepontwerp
+        return nepontwerp.antwoord(model, systeem, tekst)
     if "Action:" not in systeem:                                   # geen agent: een gewone vraag (stap 0)
         return "Hallo! Ik ben het nepmodel. Ik reken niet en ik weet niets: ik geef altijd dit antwoord."
     if "zoek_kennis" in systeem and "TCD" in tekst:

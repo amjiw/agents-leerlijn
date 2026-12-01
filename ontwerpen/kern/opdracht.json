@@ -1,0 +1,30 @@
+{
+ "_uitleg": "De ontwerpopdracht van het ontwerpspoor (fictief, voor lesgebruik). Alle stappen lezen dit bestand.",
+ "naam": "Aandrijfas rollenbaan RB-1",
+ "tekeningnr": "RB-1-001",
+ "omschrijving": "Een motorreductor drijft via een flexibele koppeling de aandrijfas van een rollenbaan aan. Een kettingwiel op de as drijft de rollen aan. De as ligt in twee staande lagerhuizen (A en B).",
+ "vermogen_kW": 1.1,
+ "toerental_omw_min": 40,
+ "kettingwiel_d_mm": 150,
+ "lagerafstand_mm": 275,
+ "kettingwiel_a_mm": 50,
+ "materiaal": "C45",
+ "veiligheid": 2.0,
+ "componenten": [
+  {"naam": "lagerzitting A", "soort": "lager", "boring_mm": 30, "lengte_mm": 25, "uitleg": "staand lagerhuis met lager, boring 30 mm"},
+  {"naam": "schouder", "soort": "schouder", "lengte_mm": 15, "uitleg": "axiale aanslag voor het kettingwiel; schouderhoogte minimaal 1,5 mm"},
+  {"naam": "kettingwielzitting", "soort": "kettingwiel", "boring_mm": 35, "lengte_mm": 45,
+   "spie": {"breedte_mm": 10, "diepte_mm": 5, "lengte_mm": 36}, "uitleg": "kettingwiel, naafboring 35 mm, naaflengte 45 mm, spie 10 x 8 (DIN 6885)"},
+  {"naam": "tussenstuk", "soort": "tussenstuk", "lengte_mm": 190, "uitleg": "vrij deel tussen kettingwiel en lager B"},
+  {"naam": "lagerzitting B", "soort": "lager", "boring_mm": 30, "lengte_mm": 25, "uitleg": "staand lagerhuis met lager, boring 30 mm"},
+  {"naam": "koppelingstap", "soort": "koppeling", "boring_mm": 25, "lengte_mm": 50,
+   "spie": {"breedte_mm": 8, "diepte_mm": 4, "lengte_mm": 40}, "uitleg": "flexibele koppeling, boring 25 mm, spie 8 x 7 (DIN 6885)"}
+ ],
+ "eisen": [
+  {"id": "E1", "tekst": "De lagerafstand (hart lager A tot hart lager B) is 275 mm."},
+  {"id": "E2", "tekst": "Het hart van het kettingwiel ligt 50 mm van het hart van lager A."},
+  {"id": "E3", "tekst": "Lager-, kettingwiel- en koppelingszitting hebben precies de boring van het onderdeel."},
+  {"id": "E4", "tekst": "Elke diameter is minstens de minimale asdiameter uit de sterkteberekening."},
+  {"id": "E5", "tekst": "Het kettingwiel ligt axiaal vast tegen een schouder van minstens 1,5 mm hoog."}
+ ]
+}

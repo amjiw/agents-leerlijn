@@ -1,0 +1,444 @@
+[
+ {
+  "id": "rb1",
+  "vraag": "Zet deze as om in een parameterset. De segmenten staan hieronder van links naar rechts:\n- lagerzitting A: 25 mm lang, Ø30\n- schouder: 15 mm lang, Ø38\n- kettingwielzitting: 45 mm lang, Ø35, spiebaan 10 × 36, diepte 5\n- tussenstuk: 190 mm lang, Ø32\n- lagerzitting B: 25 mm lang, Ø30\n- koppelingstap: 50 mm lang, Ø25, spiebaan 8 × 40, diepte 4\nBeide uiteinden: afschuining 1 mm × 45°.",
+  "verwacht": {
+   "segmenten": [
+    {
+     "naam": "lagerzitting A",
+     "lengte_mm": 25,
+     "diameter_mm": 30
+    },
+    {
+     "naam": "schouder",
+     "lengte_mm": 15,
+     "diameter_mm": 38
+    },
+    {
+     "naam": "kettingwielzitting",
+     "lengte_mm": 45,
+     "diameter_mm": 35
+    },
+    {
+     "naam": "tussenstuk",
+     "lengte_mm": 190,
+     "diameter_mm": 32
+    },
+    {
+     "naam": "lagerzitting B",
+     "lengte_mm": 25,
+     "diameter_mm": 30
+    },
+    {
+     "naam": "koppelingstap",
+     "lengte_mm": 50,
+     "diameter_mm": 25
+    }
+   ],
+   "spiebanen": [
+    {
+     "segment": 2,
+     "breedte_mm": 10,
+     "diepte_mm": 5,
+     "lengte_mm": 36
+    },
+    {
+     "segment": 5,
+     "breedte_mm": 8,
+     "diepte_mm": 4,
+     "lengte_mm": 40
+    }
+   ],
+   "afschuining_mm": 1
+  }
+ },
+ {
+  "id": "rb1_omgekeerd",
+  "vraag": "Zet deze as om in een parameterset. De segmenten staan hieronder van rechts naar links (de eerste regel is het rechter uiteinde):\n- koppelingstap: 50 mm lang, Ø25, spiebaan 8 × 40, diepte 4\n- lagerzitting B: 25 mm lang, Ø30\n- tussenstuk: 190 mm lang, Ø32\n- kettingwielzitting: 45 mm lang, Ø35, spiebaan 10 × 36, diepte 5\n- schouder: 15 mm lang, Ø38\n- lagerzitting A: 25 mm lang, Ø30\nBeide uiteinden: afschuining 1 mm × 45°.",
+  "verwacht": {
+   "segmenten": [
+    {
+     "naam": "lagerzitting A",
+     "lengte_mm": 25,
+     "diameter_mm": 30
+    },
+    {
+     "naam": "schouder",
+     "lengte_mm": 15,
+     "diameter_mm": 38
+    },
+    {
+     "naam": "kettingwielzitting",
+     "lengte_mm": 45,
+     "diameter_mm": 35
+    },
+    {
+     "naam": "tussenstuk",
+     "lengte_mm": 190,
+     "diameter_mm": 32
+    },
+    {
+     "naam": "lagerzitting B",
+     "lengte_mm": 25,
+     "diameter_mm": 30
+    },
+    {
+     "naam": "koppelingstap",
+     "lengte_mm": 50,
+     "diameter_mm": 25
+    }
+   ],
+   "spiebanen": [
+    {
+     "segment": 2,
+     "breedte_mm": 10,
+     "diepte_mm": 5,
+     "lengte_mm": 36
+    },
+    {
+     "segment": 5,
+     "breedte_mm": 8,
+     "diepte_mm": 4,
+     "lengte_mm": 40
+    }
+   ],
+   "afschuining_mm": 1
+  }
+ },
+ {
+  "id": "drie_segmenten",
+  "vraag": "Zet deze as om in een parameterset. De segmenten staan hieronder van links naar rechts:\n- lagerzitting A: 20 mm lang, Ø20\n- rolzitting: 120 mm lang, Ø25\n- lagerzitting B: 20 mm lang, Ø20\nBeide uiteinden: afschuining 0,5 mm × 45°.",
+  "verwacht": {
+   "segmenten": [
+    {
+     "naam": "lagerzitting A",
+     "lengte_mm": 20,
+     "diameter_mm": 20
+    },
+    {
+     "naam": "rolzitting",
+     "lengte_mm": 120,
+     "diameter_mm": 25
+    },
+    {
+     "naam": "lagerzitting B",
+     "lengte_mm": 20,
+     "diameter_mm": 20
+    }
+   ],
+   "spiebanen": [],
+   "afschuining_mm": 0.5
+  }
+ },
+ {
+  "id": "twee_spiebanen",
+  "vraag": "Zet deze as om in een parameterset. De segmenten staan hieronder van links naar rechts:\n- koppelingstap: 40 mm lang, Ø20, spiebaan 6 × 32, diepte 3,5\n- lagerzitting A: 18 mm lang, Ø25\n- kraag: 8 mm lang, Ø32\n- tandwielzitting: 36 mm lang, Ø28, spiebaan 8 × 28, diepte 4\n- tussenstuk: 110 mm lang, Ø27\n- lagerzitting B: 18 mm lang, Ø25\n- borgeinde: 12 mm lang, Ø22\nBeide uiteinden: afschuining 1 mm × 45°.",
+  "verwacht": {
+   "segmenten": [
+    {
+     "naam": "koppelingstap",
+     "lengte_mm": 40,
+     "diameter_mm": 20
+    },
+    {
+     "naam": "lagerzitting A",
+     "lengte_mm": 18,
+     "diameter_mm": 25
+    },
+    {
+     "naam": "kraag",
+     "lengte_mm": 8,
+     "diameter_mm": 32
+    },
+    {
+     "naam": "tandwielzitting",
+     "lengte_mm": 36,
+     "diameter_mm": 28
+    },
+    {
+     "naam": "tussenstuk",
+     "lengte_mm": 110,
+     "diameter_mm": 27
+    },
+    {
+     "naam": "lagerzitting B",
+     "lengte_mm": 18,
+     "diameter_mm": 25
+    },
+    {
+     "naam": "borgeinde",
+     "lengte_mm": 12,
+     "diameter_mm": 22
+    }
+   ],
+   "spiebanen": [
+    {
+     "segment": 0,
+     "breedte_mm": 6,
+     "diepte_mm": 3.5,
+     "lengte_mm": 32
+    },
+    {
+     "segment": 3,
+     "breedte_mm": 8,
+     "diepte_mm": 4,
+     "lengte_mm": 28
+    }
+   ],
+   "afschuining_mm": 1
+  }
+ },
+ {
+  "id": "afschuining",
+  "vraag": "Zet deze as om in een parameterset. De segmenten staan hieronder van links naar rechts:\n- lagerzitting A: 30 mm lang, Ø40\n- schouder: 20 mm lang, Ø48\n- tussenstuk: 250 mm lang, Ø45\n- lagerzitting B: 30 mm lang, Ø40\n- riemschijfzitting: 60 mm lang, Ø35, spiebaan 10 × 50, diepte 5\nBeide uiteinden: afschuining 1,5 mm × 45°.",
+  "verwacht": {
+   "segmenten": [
+    {
+     "naam": "lagerzitting A",
+     "lengte_mm": 30,
+     "diameter_mm": 40
+    },
+    {
+     "naam": "schouder",
+     "lengte_mm": 20,
+     "diameter_mm": 48
+    },
+    {
+     "naam": "tussenstuk",
+     "lengte_mm": 250,
+     "diameter_mm": 45
+    },
+    {
+     "naam": "lagerzitting B",
+     "lengte_mm": 30,
+     "diameter_mm": 40
+    },
+    {
+     "naam": "riemschijfzitting",
+     "lengte_mm": 60,
+     "diameter_mm": 35
+    }
+   ],
+   "spiebanen": [
+    {
+     "segment": 4,
+     "breedte_mm": 10,
+     "diepte_mm": 5,
+     "lengte_mm": 50
+    }
+   ],
+   "afschuining_mm": 1.5
+  }
+ },
+ {
+  "id": "halve_mm",
+  "vraag": "Zet deze as om in een parameterset. De segmenten staan hieronder van links naar rechts:\n- lagerzitting A: 22,5 mm lang, Ø17\n- tussenstuk: 80 mm lang, Ø19,5\n- lagerzitting B: 22,5 mm lang, Ø17\n- koppelingstap: 30 mm lang, Ø14, spiebaan 5 × 22, diepte 3\nBeide uiteinden: afschuining 1 mm × 45°.",
+  "verwacht": {
+   "segmenten": [
+    {
+     "naam": "lagerzitting A",
+     "lengte_mm": 22.5,
+     "diameter_mm": 17
+    },
+    {
+     "naam": "tussenstuk",
+     "lengte_mm": 80,
+     "diameter_mm": 19.5
+    },
+    {
+     "naam": "lagerzitting B",
+     "lengte_mm": 22.5,
+     "diameter_mm": 17
+    },
+    {
+     "naam": "koppelingstap",
+     "lengte_mm": 30,
+     "diameter_mm": 14
+    }
+   ],
+   "spiebanen": [
+    {
+     "segment": 3,
+     "breedte_mm": 5,
+     "diepte_mm": 3,
+     "lengte_mm": 22
+    }
+   ],
+   "afschuining_mm": 1
+  }
+ },
+ {
+  "id": "omgekeerd_spie_eind",
+  "vraag": "Zet deze as om in een parameterset. De segmenten staan hieronder van rechts naar links (de eerste regel is het rechter uiteinde):\n- kettingwielzitting: 40 mm lang, Ø28, spiebaan 8 × 32, diepte 4\n- lagerzitting B: 25 mm lang, Ø30\n- tussenstuk: 160 mm lang, Ø34\n- lagerzitting A: 25 mm lang, Ø30\nBeide uiteinden: afschuining 1 mm × 45°.",
+  "verwacht": {
+   "segmenten": [
+    {
+     "naam": "lagerzitting A",
+     "lengte_mm": 25,
+     "diameter_mm": 30
+    },
+    {
+     "naam": "tussenstuk",
+     "lengte_mm": 160,
+     "diameter_mm": 34
+    },
+    {
+     "naam": "lagerzitting B",
+     "lengte_mm": 25,
+     "diameter_mm": 30
+    },
+    {
+     "naam": "kettingwielzitting",
+     "lengte_mm": 40,
+     "diameter_mm": 28
+    }
+   ],
+   "spiebanen": [
+    {
+     "segment": 3,
+     "breedte_mm": 8,
+     "diepte_mm": 4,
+     "lengte_mm": 32
+    }
+   ],
+   "afschuining_mm": 1
+  }
+ },
+ {
+  "id": "lange_namen",
+  "vraag": "Zet deze as om in een parameterset. De segmenten staan hieronder van links naar rechts:\n- zitting voor het linker lager (A): 25 mm lang, Ø35\n- aanslagkraag voor het tandwiel: 12 mm lang, Ø44\n- zitting tandwiel met spie: 50 mm lang, Ø40, spiebaan 12 × 40, diepte 5\n- vrij deel: 200 mm lang, Ø38\n- zitting voor het rechter lager (B): 25 mm lang, Ø35\nBeide uiteinden: afschuining 1 mm × 45°.",
+  "verwacht": {
+   "segmenten": [
+    {
+     "naam": "zitting voor het linker lager (A)",
+     "lengte_mm": 25,
+     "diameter_mm": 35
+    },
+    {
+     "naam": "aanslagkraag voor het tandwiel",
+     "lengte_mm": 12,
+     "diameter_mm": 44
+    },
+    {
+     "naam": "zitting tandwiel met spie",
+     "lengte_mm": 50,
+     "diameter_mm": 40
+    },
+    {
+     "naam": "vrij deel",
+     "lengte_mm": 200,
+     "diameter_mm": 38
+    },
+    {
+     "naam": "zitting voor het rechter lager (B)",
+     "lengte_mm": 25,
+     "diameter_mm": 35
+    }
+   ],
+   "spiebanen": [
+    {
+     "segment": 2,
+     "breedte_mm": 12,
+     "diepte_mm": 5,
+     "lengte_mm": 40
+    }
+   ],
+   "afschuining_mm": 1
+  }
+ },
+ {
+  "id": "groot",
+  "vraag": "Zet deze as om in een parameterset. De segmenten staan hieronder van links naar rechts:\n- lagerzitting A: 40 mm lang, Ø60\n- schouder: 20 mm lang, Ø70\n- kettingwielzitting: 80 mm lang, Ø65, spiebaan 18 × 70, diepte 7\n- tussenstuk: 420 mm lang, Ø62\n- lagerzitting B: 40 mm lang, Ø60\n- koppelingstap: 90 mm lang, Ø55, spiebaan 16 × 80, diepte 6\nBeide uiteinden: afschuining 2 mm × 45°.",
+  "verwacht": {
+   "segmenten": [
+    {
+     "naam": "lagerzitting A",
+     "lengte_mm": 40,
+     "diameter_mm": 60
+    },
+    {
+     "naam": "schouder",
+     "lengte_mm": 20,
+     "diameter_mm": 70
+    },
+    {
+     "naam": "kettingwielzitting",
+     "lengte_mm": 80,
+     "diameter_mm": 65
+    },
+    {
+     "naam": "tussenstuk",
+     "lengte_mm": 420,
+     "diameter_mm": 62
+    },
+    {
+     "naam": "lagerzitting B",
+     "lengte_mm": 40,
+     "diameter_mm": 60
+    },
+    {
+     "naam": "koppelingstap",
+     "lengte_mm": 90,
+     "diameter_mm": 55
+    }
+   ],
+   "spiebanen": [
+    {
+     "segment": 2,
+     "breedte_mm": 18,
+     "diepte_mm": 7,
+     "lengte_mm": 70
+    },
+    {
+     "segment": 5,
+     "breedte_mm": 16,
+     "diepte_mm": 6,
+     "lengte_mm": 80
+    }
+   ],
+   "afschuining_mm": 2
+  }
+ },
+ {
+  "id": "omgekeerd_midden",
+  "vraag": "Zet deze as om in een parameterset. De segmenten staan hieronder van rechts naar links (de eerste regel is het rechter uiteinde):\n- lagerzitting B: 20 mm lang, Ø25\n- tussenstuk: 130 mm lang, Ø28\n- tandwielzitting: 35 mm lang, Ø30, spiebaan 8 × 30, diepte 4\n- schouder: 10 mm lang, Ø32\n- lagerzitting A: 20 mm lang, Ø25\nBeide uiteinden: afschuining 1 mm × 45°.",
+  "verwacht": {
+   "segmenten": [
+    {
+     "naam": "lagerzitting A",
+     "lengte_mm": 20,
+     "diameter_mm": 25
+    },
+    {
+     "naam": "schouder",
+     "lengte_mm": 10,
+     "diameter_mm": 32
+    },
+    {
+     "naam": "tandwielzitting",
+     "lengte_mm": 35,
+     "diameter_mm": 30
+    },
+    {
+     "naam": "tussenstuk",
+     "lengte_mm": 130,
+     "diameter_mm": 28
+    },
+    {
+     "naam": "lagerzitting B",
+     "lengte_mm": 20,
+     "diameter_mm": 25
+    }
+   ],
+   "spiebanen": [
+    {
+     "segment": 2,
+     "breedte_mm": 8,
+     "diepte_mm": 4,
+     "lengte_mm": 30
+    }
+   ],
+   "afschuining_mm": 1
+  }
+ }
+]

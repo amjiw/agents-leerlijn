@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live as</title>
+<style>
+:root{--bg:#f6f7f8;--paneel:#fff;--rand:#d5dbe0;--tekst:#1b2329;--zacht:#56636d;--blauw:#1f5f8b;--rood:#b42318;--groen:#2e7d4f}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,Segoe UI,Arial,sans-serif;color:var(--tekst);background:var(--bg)}
+header{padding:12px 18px;background:#1b2329;color:#fff;display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+header h1{font-size:18px;margin:0}header span{color:#b8c4cc;font-size:13px}
+.raster{display:grid;grid-template-columns:340px 1fr;gap:14px;padding:14px}
+@media (max-width:900px){.raster{grid-template-columns:1fr}}
+.paneel{background:var(--paneel);border:1px solid var(--rand);border-radius:8px;padding:12px;min-width:0}
+h2{font-size:14px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.04em;color:var(--zacht)}
+.seg{border-top:1px solid #eef1f3;padding:6px 0}.seg b{font-size:13px}
+label{display:grid;grid-template-columns:62px 1fr 52px;align-items:center;gap:6px;font-size:12px;color:var(--zacht)}
+input[type=range]{width:100%}output{font-variant-numeric:tabular-nums;text-align:right;color:var(--tekst)}
+#viewer{height:360px;border-radius:6px;overflow:hidden;border:1px solid var(--rand)}
+#tekening svg{width:100%;height:auto;border:1px solid var(--rand);border-radius:4px;background:#fff}
+.kpi{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0}.kpi div{font-size:12px;color:var(--zacht)}.kpi b{display:block;font-size:18px;color:var(--tekst)}
+ul.eisen{list-style:none;padding:0;margin:6px 0}ul.eisen li{padding:2px 0}.ok{color:var(--groen)}.nok{color:var(--rood)}
+.fout{color:var(--rood);background:#fdecea;border-radius:4px;padding:6px 8px;margin:6px 0}
+button{font:inherit;padding:7px 12px;border-radius:6px;border:1px solid var(--blauw);background:var(--blauw);color:#fff;cursor:pointer}
+button.licht{background:#fff;color:var(--blauw)}.knoppen{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.klein{font-size:12px;color:var(--zacht)}
+</style>
+</head>
+<body>
+<header><h1 id="titel">Live as</h1><span>stap O0 · schuif aan de maten; 3D-model, tekening en eisencontrole veranderen mee</span></header>
+<div class="raster">
+  <div class="paneel">
+    <h2>Parameters</h2>
+    <div id="schuiven"></div>
+    <div class="seg"><b>Afschuining</b>
+      <label>maat<input type="range" id="afschuining" min="0" max="3" step="0.5"><output id="afschuining_o"></output></label></div>
+    <div class="knoppen">
+      <button id="opslaan">Opslaan in het TCD</button>
+      <button class="licht" id="herstel">Terug naar de beginstand</button>
+      <button class="licht" id="step" title="Alleen als CadQuery is geïnstalleerd; de eerste keer kan dat minuten duren">STEP maken</button>
+    </div>
+    <p class="klein" id="melding"></p>
+  </div>
+  <div class="paneel">
+    <div class="kpi" id="kpi"></div>
+    <div id="viewer"></div>
+    <div id="fouten"></div>
+    <h2 style="margin-top:12px">Eisen uit de opdracht</h2>
+    <ul class="eisen" id="eisen"></ul>
+    <p class="klein">Rood in het model en op de tekening: diameter kleiner dan d<sub>min</sub> uit de sterkteberekening.</p>
+    <h2 style="margin-top:12px">Werktekening</h2>
+    <div id="tekening"></div>
+  </div>
+</div>
+<script src="/kern/vendor/three.r128.min.js"></script>
+<script src="/kern/vendor/OrbitControls.r128.js"></script>
+<script src="/kern/viewer.js"></script>
+<script>
+let P = null, START = null, INFO = null, bezig = false, opnieuw = false;
+const viewer = maakViewer(document.getElementById("viewer"));
+const nl = (x, n = 1) => Number(x).toFixed(n).replace(".", ",");
+
+function schuif(i, sleutel, min, max, stap) {
+  const s = P.segmenten[i];
+  const l = document.createElement("label");
+  l.innerHTML = `${sleutel === "lengte_mm" ? "lengte" : "diameter"}<input type="range" min="${min}" max="${max}" step="${stap}" value="${s[sleutel]}"><output>${s[sleutel]}</output>`;
+  const inp = l.querySelector("input"), out = l.querySelector("output");
+  inp.addEventListener("input", () => { s[sleutel] = Number(inp.value); out.textContent = inp.value; vraag(); });
+  return l;
+}
+
+function bouwSchuiven() {
+  const doos = document.getElementById("schuiven");
+  doos.innerHTML = "";
+  P.segmenten.forEach((s, i) => {
+    const d = document.createElement("div");
+    d.className = "seg";
+    d.innerHTML = `<b>${i}. ${s.naam || "segment"}</b>`;
+    d.appendChild(schuif(i, "lengte_mm", 5, 300, 1));
+    d.appendChild(schuif(i, "diameter_mm", 10, 60, 1));
+    doos.appendChild(d);
+  });
+  const a = document.getElementById("afschuining");
+  a.value = P.afschuining_mm; document.getElementById("afschuining_o").textContent = P.afschuining_mm;
+  a.oninput = () => { P.afschuining_mm = Number(a.value); document.getElementById("afschuining_o").textContent = a.value; vraag(); };
+}
+
+async function post(pad, body) {
+  const r = await fetch(pad, { method: "POST", body: JSON.stringify(body) });
+  return r.json();
+}
+
+async function vraag() {                       // hoogstens één verzoek tegelijk; de laatste stand wint
+  if (bezig) { opnieuw = true; return; }
+  bezig = true;
+  const d = await post("/model", P);
+  bezig = false;
+  toon(d);
+  if (opnieuw) { opnieuw = false; vraag(); }
+}
+
+function toon(d) {
+  document.getElementById("fouten").innerHTML = (d.fouten || []).map(f => `<div class="fout">${f}</div>`).join("");
+  if (d.fouten && d.fouten.length) return;
+  viewer.zet(d.net);
+  document.getElementById("tekening").innerHTML = d.svg;
+  const L = d.posities.lagers_x_mm.length === 2 ? d.posities.lagers_x_mm[1] - d.posities.lagers_x_mm[0] : null;
+  document.getElementById("kpi").innerHTML =
+    `<div>massa<b>${nl(d.massa.massa_kg, 2)} kg</b></div><div>lengte<b>${nl(d.massa.lengte_mm, 0)} mm</b></div>` +
+    `<div>lagerafstand<b>${L === null ? "–" : nl(L, 1) + " mm"}</b></div>` +
+    `<div>d<sub>min</sub> (sterkte)<b>${nl(INFO.d_min)} mm</b></div>`;
+  document.getElementById("eisen").innerHTML = d.eisen.map(e =>
+    `<li><span class="${e.ok ? "ok" : "nok"}">${e.ok ? "✔" : "✘"}</span> <b>${e.id}</b> ${e.toelichting}</li>`).join("");
+}
+
+document.getElementById("opslaan").onclick = async () => {
+  const d = await post("/opslaan", P);
+  document.getElementById("melding").innerHTML = d.ok
+    ? `Opgeslagen. <a href="/tcd" target="_blank">Open het TCD</a> (hoofdstuk 3 is gevuld).` : (d.fouten || []).join("; ");
+};
+document.getElementById("herstel").onclick = () => { P = JSON.parse(JSON.stringify(START)); bouwSchuiven(); vraag(); };
+document.getElementById("step").onclick = async () => {
+  document.getElementById("melding").textContent = "STEP wordt gemaakt met CadQuery... (de eerste keer kan dit minuten duren)";
+  const d = await post("/step", P);
+  document.getElementById("melding").textContent = d.fout || (d.fouten || []).join("; ") || `STEP opgeslagen: ${d.step}`;
+};
+
+fetch("/start").then(r => r.json()).then(d => {
+  INFO = d; START = d.params; P = JSON.parse(JSON.stringify(d.params));
+  document.getElementById("titel").textContent = `Live as · ${d.naam}`;
+  bouwSchuiven(); vraag();
+});
+</script>
+</body>
+</html>

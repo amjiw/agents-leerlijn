@@ -1,4 +1,4 @@
-"""test_alles.py - voor beheer: alle uitwerkingen slagen, en alle startbestanden falen (met tips) tot je ze invult.
+"""test_alles.py - voor beheer (beide sporen): alle uitwerkingen slagen, en alle startbestanden falen (met tips) tot je ze invult.
 
   python test_alles.py
 """
@@ -11,6 +11,8 @@ GEVALLEN = [("stap_0", ["controleer_omgeving.py"], 0), ("stap_1", ["controleer.p
             ("stap_1", ["controleer.py"], 1), ("stap_2", ["controleer.py", "--uitwerking"], 0),
             ("stap_2", ["controleer.py"], 1), ("stap_3", ["controleer.py", "--uitwerking"], 0),
             ("stap_3", ["controleer.py"], 1)] + [(f"stap_{n}", a, e) for n in range(4, 11) for a, e in ((["controleer.py", "--uitwerking"], 0), (["controleer.py"], 1))]
+GEVALLEN += [("ontwerpen/stap_0", ["controleer_omgeving.py"], 0)] + [
+    (f"ontwerpen/stap_{n}", a, e) for n in range(1, 4) for a, e in ((["controleer.py", "--uitwerking"], 0), (["controleer.py"], 1))]
 fout = 0
 for map_, args, verwacht in GEVALLEN:
     r = subprocess.run([sys.executable] + args, cwd=HIER / map_, capture_output=True, text=True, encoding="utf-8",

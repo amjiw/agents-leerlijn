@@ -1,9 +1,21 @@
-# Basisspoor: bouw je eigen agent, stap voor stap
+# Agents-leerlijn: bouw je eigen agent, stap voor stap
 
-In het basisspoor bouw je één agent die elk hoofdstuk één vaardigheid bijleert. Het onderwerp is steeds hetzelfde:
-**feedback op de berekeningen in een technisch constructiedossier (TCD)**. Je werkt met een fictief voorbeeld-TCD
-van een ophangoog voor een hijsbalk (`materiaal/tcd_ophangoog.md`), waarin bewust twee fouten zitten. Aan het
-eind van stap 3 vindt jouw agent ze allebei, met getallen die uit jouw eigen code komen.
+Bij elk theoriehoofdstuk van de cursus bouw je een kleine uitbreiding aan een werkende agent. Je kiest één van twee
+sporen. Ze volgen dezelfde hoofdstukken en gebruiken dezelfde basis (`gedeeld/`: de lus, de modelkeuze, het nepmodel),
+dus je kunt halverwege wisselen.
+
+| Spoor | Map | De agent | Nodig |
+|---|---|---|---|
+| **Beoordelen** | `stap_0` … `stap_10` (deze map) | geeft feedback op de berekeningen in een TCD van een student | alleen Python |
+| **Ontwerpen** | `ontwerpen/stap_0` … | ontwerpt een aandrijfas, maakt het 3D-model en de werktekening en vult zelf het TCD | alleen Python; CadQuery optioneel |
+
+Het spoor Ontwerpen staat beschreven in `ontwerpen/README.md`. Hieronder staat het spoor Beoordelen.
+
+## Spoor Beoordelen
+
+Het onderwerp is steeds hetzelfde: **feedback op de berekeningen in een technisch constructiedossier (TCD)**. Je werkt
+met een fictief voorbeeld-TCD van een ophangoog voor een hijsbalk (`materiaal/tcd_ophangoog.md`), waarin bewust twee
+fouten zitten. Aan het eind van stap 3 vindt jouw agent ze allebei, met getallen die uit jouw eigen code komen.
 
 | Stap | Hoofdstuk | Je agent kan daarna |
 |---|---|---|
@@ -58,5 +70,6 @@ Download de map als zip: https://github.com/amjiw/agents-leerlijn/releases/lates
 
 ## Begin hier
 
-Open een terminal in deze map en volg `stap_0/README.md`. Wie alles wil nalopen: `python test_alles.py` draait
+Spoor Beoordelen: open een terminal in deze map en volg `stap_0/README.md`. Spoor Ontwerpen: volg
+`ontwerpen/stap_0/README.md`. Wie alles wil nalopen: `python test_alles.py` draait
 de controles van alle uitwerkingen (en laat zien dat de startbestanden nog TODO's hebben).

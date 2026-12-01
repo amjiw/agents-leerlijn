@@ -8,3 +8,5 @@ wachtrij.json
 wachtrij.html
 mcp_server.log
 *.bak*
+ontwerpen/mijn_ontwerp/
+*.step
