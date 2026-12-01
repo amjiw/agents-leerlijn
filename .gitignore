@@ -10,3 +10,6 @@ mcp_server.log
 *.bak*
 ontwerpen/mijn_ontwerp/
 *.step
+ontwerpen/stap_10/varianten/
+ontwerpen/stap_10/uitvoer/
+_zandbak/

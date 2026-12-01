@@ -62,8 +62,10 @@ Ontwikkelaar → Config bewerken): `"as-ontwerp": {"command": "python", "args": 
 ## Wat valt op?
 
 - **De zwaarst belaste doorsnede ligt niet waar je denkt.** Onder het kettingwiel is het moment het grootst, maar de
-  as is daar Ø35. In het tussenstuk (Ø32, x = 200 mm) is de von Mises-spanning met 72,8 MPa hoger, door het koppel.
-  Een agent die alleen d<sub>min</sub> toetst, mist dat. Laat hem de doorsnede op meerdere plaatsen controleren.
+  as is daar Ø35 (71,0 MPa). In de koppelingstap (Ø25 met spiebaan, x = 325 mm) is de von Mises-spanning 163 MPa:
+  het volle koppel en een spiebaan in de dunste doorsnede. Dat is binnen 215 MPa, maar een agent die alleen
+  d<sub>min</sub> of de doorsnede onder het wiel toetst, ziet het niet. Laat hem op meerdere plaatsen controleren
+  (in stap O8 gebeurt dat om de 2,5 mm).
 - **Het model kiest, de code beslist.** De agent kiest de diameters. Of de as voldoet, bepalen `controleer_eisen`
   en `doorsnede`, en niet de zelfverzekerde toon van het eindantwoord.
 - **De tekening is gecontroleerd.** Elke diameter en lengte op de tekening is teruggemeten in het 3D-model. Een
@@ -82,5 +84,4 @@ Ontwikkelaar → Config bewerken): `"as-ontwerp": {"command": "python", "args": 
   een echt CAD-model, met de spiebanen gefreesd. De eerste import kan minuten duren.
 - Uitwerking 3.V2 in de cursus gaat verder: vermoeiing, een FEM-model van de spiebaan en een samenbouw.
 
-**Klaar?** Je agent ontwerpt, rekent, tekent en documenteert. De volgende stappen (O4–O10) breiden hem uit met
-kennis (lager- en materiaalkeuze), geheugen (revisies), FEM, optimalisatie en vrijgave.
+**Klaar?** Ga naar `../stap_4/README.md`.

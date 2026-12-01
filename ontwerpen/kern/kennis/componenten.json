@@ -1,0 +1,15 @@
+{
+ "_bron": "Lescatalogus (fictief): uitvoeringen van het kettingwiel en de koppeling uit de opdracht met verschillende boringen.",
+ "kettingwielen": [
+  {"boring_mm": 30, "naaflengte_mm": 45},
+  {"boring_mm": 35, "naaflengte_mm": 45},
+  {"boring_mm": 40, "naaflengte_mm": 45}
+ ],
+ "koppelingen": [
+  {"boring_mm": 20, "lengte_mm": 50},
+  {"boring_mm": 22, "lengte_mm": 50},
+  {"boring_mm": 25, "lengte_mm": 50},
+  {"boring_mm": 28, "lengte_mm": 50},
+  {"boring_mm": 30, "lengte_mm": 50}
+ ]
+}

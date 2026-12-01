@@ -1,0 +1,18 @@
+{
+ "_bron": "Lescatalogus groefkogellagers (agents-leerlijn). Waarden afgerond naar gangbare leverancierscatalogi; controleer voor echt werk de catalogus van de leverancier.",
+ "_uitleg": "d, D, B in mm; C = dynamisch draaggetal in kN; massa in kg",
+ "lagers": [
+  {"type": "6005", "d": 25, "D": 47, "B": 12, "C_kN": 11.9, "massa_kg": 0.08},
+  {"type": "6205", "d": 25, "D": 52, "B": 15, "C_kN": 14.8, "massa_kg": 0.13},
+  {"type": "6305", "d": 25, "D": 62, "B": 17, "C_kN": 23.4, "massa_kg": 0.23},
+  {"type": "6006", "d": 30, "D": 55, "B": 13, "C_kN": 13.8, "massa_kg": 0.12},
+  {"type": "6206", "d": 30, "D": 62, "B": 16, "C_kN": 20.3, "massa_kg": 0.20},
+  {"type": "6306", "d": 30, "D": 72, "B": 19, "C_kN": 29.6, "massa_kg": 0.35},
+  {"type": "6007", "d": 35, "D": 62, "B": 14, "C_kN": 16.8, "massa_kg": 0.16},
+  {"type": "6207", "d": 35, "D": 72, "B": 17, "C_kN": 27.0, "massa_kg": 0.29},
+  {"type": "6307", "d": 35, "D": 80, "B": 21, "C_kN": 35.1, "massa_kg": 0.46},
+  {"type": "6008", "d": 40, "D": 68, "B": 15, "C_kN": 17.8, "massa_kg": 0.19},
+  {"type": "6208", "d": 40, "D": 80, "B": 18, "C_kN": 32.5, "massa_kg": 0.37},
+  {"type": "6308", "d": 40, "D": 90, "B": 23, "C_kN": 42.3, "massa_kg": 0.63}
+ ]
+}

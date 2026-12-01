@@ -1,0 +1,9 @@
+{
+ "_uitleg": "Vul de actuele prijzen van je model in (per miljoen tokens, in je eigen valuta). Bewust leeg: prijzen veranderen en verschillen per contract.",
+ "modellen": {
+  "claudecode": {"invoer_per_mtok": null, "uitvoer_per_mtok": null, "opmerking": "via een abonnement: geen prijs per token"},
+  "claude-opus-5-5": {"invoer_per_mtok": null, "uitvoer_per_mtok": null},
+  "claude-sonnet-5-5": {"invoer_per_mtok": null, "uitvoer_per_mtok": null},
+  "nep": {"invoer_per_mtok": 0, "uitvoer_per_mtok": 0}
+ }
+}

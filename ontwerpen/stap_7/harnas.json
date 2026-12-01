@@ -1,0 +1,9 @@
+[
+ {"id": "H1", "onderdeel": "maatcontrole in maak_tekening", "sinds": "O3", "aanleiding": "tekening en model kunnen uit elkaar lopen", "uit_te_zetten": false},
+ {"id": "H2", "onderdeel": "eisencontrole E1-E5 (controleer_eisen)", "sinds": "O3", "aanleiding": "een model dat zegt 'voldoet' is geen bewijs", "uit_te_zetten": false},
+ {"id": "H3", "onderdeel": "bron bij elke catalogus- en eiswaarde", "sinds": "O4", "aanleiding": "een gegokte levensduureis gaf een te licht lager", "uit_te_zetten": false},
+ {"id": "H4", "onderdeel": "revisies nooit overschrijven", "sinds": "O5", "aanleiding": "wijzigingen moeten traceerbaar zijn", "uit_te_zetten": false},
+ {"id": "H5", "onderdeel": "FEM-verificatie met poort naar de docent", "sinds": "O6", "aanleiding": "sterk genoeg is niet stijf genoeg", "uit_te_zetten": false},
+ {"id": "H6", "onderdeel": "tekenhook: controleer_tekening na elke maak_tekening", "sinds": "O7", "aanleiding": "een tekening met verkeerde schaal of leeg titelblok", "uit_te_zetten": true},
+ {"id": "H7", "onderdeel": "Skill as-tekening (werkwijze en tekenregels in de context)", "sinds": "O7", "aanleiding": "de agent moet de regels kennen, niet raden", "uit_te_zetten": true}
+]

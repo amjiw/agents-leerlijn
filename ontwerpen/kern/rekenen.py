@@ -8,10 +8,17 @@ Vermoeiing (kerven, wisselende buiging) komt later: deze toets is een eerste maa
 import math
 
 
-def belasting(P_kW, n_omw_min, kettingwiel_d_mm, a_mm, L_mm):
-    """Koppel, kettingkracht, lagerreacties en het grootste buigend moment (onder het kettingwiel)."""
+BELASTINGGEVALLEN = {
+    "kettingwiel": {"factor": 1.0, "uitleg": "F = 2·T/d"},
+    "riemschijf": {"factor": 2.5, "uitleg": "F = 2,5 · 2·T/d (voorspanning van de riem)"},
+    "tandwiel": {"factor": 1 / 0.9396926, "uitleg": "F = Ft / cos 20° met Ft = 2·T/d (rechte vertanding)"},
+}
+
+
+def belasting(P_kW, n_omw_min, kettingwiel_d_mm, a_mm, L_mm, geval="kettingwiel"):
+    """Koppel, askracht, lagerreacties en het grootste buigend moment (onder het wiel). geval: zie BELASTINGGEVALLEN."""
     T_Nm = 9550 * P_kW / n_omw_min
-    F_N = 2 * T_Nm * 1000 / kettingwiel_d_mm
+    F_N = BELASTINGGEVALLEN[geval]["factor"] * 2 * T_Nm * 1000 / kettingwiel_d_mm
     RA_N = F_N * (L_mm - a_mm) / L_mm
     RB_N = F_N * a_mm / L_mm
     Mb_Nm = RA_N * a_mm / 1000
@@ -24,9 +31,9 @@ def minimale_diameter(Mb_Nm, T_Nm, Re_MPa, veiligheid):
     return {"Mv_Nm": Mv_Nm, "d_min_mm": d_mm}
 
 
-def asberekening(P_kW, n_omw_min, kettingwiel_d_mm, a_mm, L_mm, Re_MPa, veiligheid):
+def asberekening(P_kW, n_omw_min, kettingwiel_d_mm, a_mm, L_mm, Re_MPa, veiligheid, geval="kettingwiel"):
     """Alles in één keer, afgerond zoals een tool het teruggeeft."""
-    b = belasting(P_kW, n_omw_min, kettingwiel_d_mm, a_mm, L_mm)
+    b = belasting(P_kW, n_omw_min, kettingwiel_d_mm, a_mm, L_mm, geval)
     m = minimale_diameter(b["Mb_Nm"], b["T_Nm"], Re_MPa, veiligheid)
     return {"T_Nm": round(b["T_Nm"], 1), "F_N": round(b["F_N"]), "RA_N": round(b["RA_N"]), "RB_N": round(b["RB_N"]),
             "Mb_Nm": round(b["Mb_Nm"], 1), "Mv_Nm": round(m["Mv_Nm"], 1), "d_min_mm": round(m["d_min_mm"], 1)}
@@ -51,4 +58,4 @@ def uit_opdracht(opdracht, materialen):
     mat = materialen[opdracht["materiaal"]]
     return asberekening(opdracht["vermogen_kW"], opdracht["toerental_omw_min"], opdracht["kettingwiel_d_mm"],
                         opdracht["kettingwiel_a_mm"], opdracht["lagerafstand_mm"], mat["vloeigrens_MPa"],
-                        opdracht["veiligheid"])
+                        opdracht["veiligheid"], opdracht.get("belastinggeval", "kettingwiel"))

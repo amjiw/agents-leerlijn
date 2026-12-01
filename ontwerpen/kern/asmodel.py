@@ -15,8 +15,17 @@ from pathlib import Path
 HIER = Path(__file__).resolve().parent
 
 
-def opdracht():
-    return json.loads((HIER / "opdracht.json").read_text(encoding="utf-8"))
+def ontwerpmap():
+    """De map met het eigen ontwerp: omgevingsvariabele ONTWERPMAP, anders ontwerpen/mijn_ontwerp."""
+    import os
+    return Path(os.environ.get("ONTWERPMAP") or HIER.parent / "mijn_ontwerp")
+
+
+def opdracht(origineel=False):
+    """De opdracht. Is er in de ontwerpmap een opdracht_actueel.json (na een wijzigingsverzoek, stap O5), dan die."""
+    actueel = ontwerpmap() / "opdracht_actueel.json"
+    f = actueel if actueel.exists() and not origineel else HIER / "opdracht.json"
+    return json.loads(f.read_text(encoding="utf-8"))
 
 
 def materialen():

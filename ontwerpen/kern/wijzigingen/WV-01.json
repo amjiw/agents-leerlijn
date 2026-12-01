@@ -1,0 +1,12 @@
+{
+ "id": "WV-01",
+ "datum": "2026-12-08",
+ "tekst": "Wijzigingsverzoek WV-01 (fictief). De klant verhoogt de capaciteit van de rollenbaan: het vermogen van de motorreductor gaat naar 1,5 kW bij hetzelfde toerental. Daardoor wordt de koppeling vervangen door een type met boring 28 mm (spie 8 x 7, t1 4 mm, spielengte 40 mm, lengte 50 mm). De overige gegevens blijven gelijk.",
+ "wijzigingen": {
+  "vermogen_kW": 1.5,
+  "componenten": {
+   "koppelingstap": {"boring_mm": 28, "spie": {"breedte_mm": 8, "diepte_mm": 4, "lengte_mm": 40},
+                     "uitleg": "flexibele koppeling, boring 28 mm, spie 8 x 7 (DIN 6885)"}
+  }
+ }
+}

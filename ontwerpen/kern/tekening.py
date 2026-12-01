@@ -24,13 +24,17 @@ def _schaal(L, D):
     return 0.05, "1:20"
 
 
-def teken(p, titel="As", tekeningnr="", materiaal="", d_min=None):
-    """Geeft (svg_tekst, maten). maten = lijst {"maat", "waarde"} van alles wat op de tekening staat."""
+SCHALEN = {"2:1": 2, "1:1": 1, "1:2": 0.5, "1:2,5": 0.4, "1:5": 0.2, "1:10": 0.1, "1:20": 0.05}
+
+
+def teken(p, titel="As", tekeningnr="", materiaal="", d_min=None, schaal=None, stempel=True):
+    """Geeft (svg_tekst, maten). maten = lijst {"maat", "waarde"} van alles wat op de tekening staat.
+    schaal: None = automatisch passend, of een van SCHALEN (bijv. "1:2"). stempel=False alleen na vrijgave (O9)."""
     seg = p["segmenten"]
     g = AM.grenzen(p)
     L = AM.lengte(p)
     D = max(s["diameter_mm"] for s in seg)
-    s, schaaltekst = _schaal(L, D)
+    s, schaaltekst = _schaal(L, D) if schaal is None else (SCHALEN[schaal], schaal)
     X0, Y0 = 20 + (B - 30 - s * L) / 2, 105
     px = lambda x: X0 + s * x
     py = lambda r: Y0 - s * r
@@ -69,8 +73,12 @@ def teken(p, titel="As", tekeningnr="", materiaal="", d_min=None):
     el.append(f'<circle cx="{sx + 4}" cy="{sy - 1.5}" r="3" fill="none" stroke="{DONKER}" stroke-width="0.3"/>')
     el.append(f'<circle cx="{sx + 4}" cy="{sy - 1.5}" r="1.5" fill="none" stroke="{DONKER}" stroke-width="0.3"/>')
     # stempel
-    el.append(f'<rect x="{tx}" y="{ty - 14}" width="180" height="10" fill="none" stroke="{ROOD}" stroke-width="0.6"/>')
-    tekst(tx + 90, ty - 7.3, "CONCEPT – door een AI-agent gegenereerd, niet vrijgegeven", 3.6, ROOD, extra='font-weight="bold"')
+    if stempel is True:
+        el.append(f'<rect x="{tx}" y="{ty - 14}" width="180" height="10" fill="none" stroke="{ROOD}" stroke-width="0.6"/>')
+        tekst(tx + 90, ty - 7.3, "CONCEPT – door een AI-agent gegenereerd, niet vrijgegeven", 3.6, ROOD, extra='font-weight="bold"')
+    elif stempel:                                         # vrijgavetekst (stap O9)
+        el.append(f'<rect x="{tx}" y="{ty - 14}" width="180" height="10" fill="none" stroke="#2e7d4f" stroke-width="0.6"/>')
+        tekst(tx + 90, ty - 7.3, stempel, 3.6, "#2e7d4f", extra='font-weight="bold"')
 
     # hartlijn
     lijn(px(0) - 6, Y0, px(L) + 6, Y0, w=0.25, extra='stroke-dasharray="8 1.5 1.5 1.5"')

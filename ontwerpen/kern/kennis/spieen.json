@@ -1,0 +1,12 @@
+{
+ "_bron": "DIN 6885 vorm A, passende spieën (hoofdmaten). Lesoverzicht; controleer voor echt werk de norm.",
+ "_uitleg": "asdiameter boven d_van tot en met d_tot (mm); b x h = spiebreedte x spiehoogte; t1 = diepte van de spiebaan in de as",
+ "spieen": [
+  {"d_van": 17, "d_tot": 22, "b": 6, "h": 6, "t1": 3.5},
+  {"d_van": 22, "d_tot": 30, "b": 8, "h": 7, "t1": 4.0},
+  {"d_van": 30, "d_tot": 38, "b": 10, "h": 8, "t1": 5.0},
+  {"d_van": 38, "d_tot": 44, "b": 12, "h": 8, "t1": 5.0},
+  {"d_van": 44, "d_tot": 50, "b": 14, "h": 9, "t1": 5.5},
+  {"d_van": 50, "d_tot": 58, "b": 16, "h": 10, "t1": 6.0}
+ ]
+}

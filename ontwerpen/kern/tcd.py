@@ -26,7 +26,7 @@ HOOFDSTUKKEN = [("1", "Opdracht en eisen", "O1"), ("2", "Belastingen en sterkteb
 
 
 def map_():
-    m = Path(os.environ.get("ONTWERPMAP") or KERN.parent / "mijn_ontwerp")
+    m = AM.ontwerpmap()
     (m / "secties").mkdir(parents=True, exist_ok=True)
     return m
 
@@ -48,15 +48,17 @@ def lees_sectie(nr):
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
 
 
-def bewaar_ontwerp(p, d_min=None):
-    """Schrijf parameters, 3D-net, STL en tekening naar de ontwerpmap. Geeft massa en maatcontrole terug."""
+def bewaar_ontwerp(p, d_min=None, titel=None, tekeningnr=None, schaal=None, stempel=True):
+    """Schrijf parameters, 3D-net, STL en tekening naar de ontwerpmap. Geeft massa en maatcontrole terug.
+    titel/tekeningnr standaard uit de opdracht; schaal None = automatisch; stempel zie tekening.teken."""
     opd = AM.opdracht()
     m = map_()
     (m / "ontwerp.json").write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding="utf-8")
     nt = AM.net(p)
     (m / "net.json").write_text(json.dumps(nt), encoding="utf-8")
     AM.stl(p, m / "as.stl")
-    svg, maten = TK.teken(p, opd["naam"], opd["tekeningnr"], opd["materiaal"], d_min)
+    svg, maten = TK.teken(p, opd["naam"] if titel is None else titel, opd["tekeningnr"] if tekeningnr is None else tekeningnr,
+                          opd["materiaal"], d_min, schaal, stempel)
     (m / "tekening.svg").write_text(svg, encoding="utf-8")
     dichtheid = AM.materialen()[opd["materiaal"]]["dichtheid_kg_m3"]
     return {"massa": AM.massa(p, dichtheid), "maatcontrole": TK.maatcontrole(p, maten, nt), "map": str(m)}
