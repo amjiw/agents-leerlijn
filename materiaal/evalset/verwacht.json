@@ -1,0 +1,50 @@
+{
+ "01_basis": {
+  "R1": "voldoet niet",
+  "R2": "voldoet niet",
+  "R3": "voldoet",
+  "R4": "voldoet niet"
+ },
+ "02_alles_goed": {
+  "R1": "voldoet",
+  "R2": "voldoet",
+  "R3": "voldoet",
+  "R4": "voldoet"
+ },
+ "03_doorsnede_fout": {
+  "R1": "voldoet niet",
+  "R2": "voldoet",
+  "R3": "voldoet",
+  "R4": "voldoet niet"
+ },
+ "04_vloeigrens_fout": {
+  "R1": "voldoet",
+  "R2": "voldoet niet",
+  "R3": "voldoet",
+  "R4": "voldoet niet"
+ },
+ "05_te_dun": {
+  "R1": "voldoet",
+  "R2": "voldoet",
+  "R3": "voldoet niet",
+  "R4": "voldoet niet"
+ },
+ "06_pen_enkelsnedig": {
+  "R1": "voldoet niet",
+  "R2": "voldoet",
+  "R3": "voldoet",
+  "R4": "voldoet niet"
+ },
+ "07_aluminium": {
+  "R1": "voldoet",
+  "R2": "voldoet",
+  "R3": "voldoet",
+  "R4": "voldoet"
+ },
+ "08_s355": {
+  "R1": "voldoet",
+  "R2": "voldoet",
+  "R3": "voldoet",
+  "R4": "voldoet"
+ }
+}

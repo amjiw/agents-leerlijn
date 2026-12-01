@@ -1,0 +1,12 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {"type": "command", "command": "python skill/tcd-feedback/scripts/controleer_feedback.py --hook"}
+        ]
+      }
+    ]
+  }
+}

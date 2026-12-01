@@ -1,0 +1,12 @@
+[
+ {"id": 1, "vraag": "Een ronde trekstang met een diameter van 12 mm wordt belast met 10 kN. Hoe groot is de trekspanning?", "F_N": 10000, "d_mm": 12},
+ {"id": 2, "vraag": "Bereken de trekspanning in een staaf met een diameter van 20 mm onder een trekkracht van 45 kN.", "F_N": 45000, "d_mm": 20},
+ {"id": 3, "vraag": "Een hijsoog heeft een schacht met een diameter van 8 mm. De last is 4,5 kN. Welke trekspanning ontstaat in de schacht?", "F_N": 4500, "d_mm": 8},
+ {"id": 4, "vraag": "Een spanstang met een diameter van 16 mm draagt 30 kN. Hoe groot is de normaalspanning?", "F_N": 30000, "d_mm": 16},
+ {"id": 5, "vraag": "In een TCD staat een trekstaaf met een diameter van 10 mm en een kracht van 12 kN. Bereken de trekspanning.", "F_N": 12000, "d_mm": 10},
+ {"id": 6, "vraag": "Een ronde staaf met een diameter van 24 mm wordt met 100 kN op trek belast. Wat is de spanning?", "F_N": 100000, "d_mm": 24},
+ {"id": 7, "vraag": "Een tuidraad (massief, rond) met een diameter van 6 mm wordt belast met 2,2 kN. Hoe groot is de trekspanning?", "F_N": 2200, "d_mm": 6},
+ {"id": 8, "vraag": "Een bout wordt in de kern belast met 18 kN; de kern heeft een diameter van 13,5 mm. Bereken de trekspanning in de kern.", "F_N": 18000, "d_mm": 13.5},
+ {"id": 9, "vraag": "Een trekstang met een diameter van 30 mm moet 150 kN overbrengen. Welke trekspanning treedt op?", "F_N": 150000, "d_mm": 30},
+ {"id": 10, "vraag": "Een stalen draadje met een diameter van 5 mm wordt in de lengterichting getrokken met 1,5 kN. Hoe groot is de trekspanning?", "F_N": 1500, "d_mm": 5}
+]

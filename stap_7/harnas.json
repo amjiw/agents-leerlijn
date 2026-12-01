@@ -1,0 +1,23 @@
+[
+ {"onderdeel": "stopwoord", "stap": 1, "aan": true,
+  "verhelpt": "het model verzint zelf een waarneming (69,4 MPa met A = d^2)",
+  "bewijs": "stap 1, controle 'de lus laat het model stoppen voor Observation:'"},
+ {"onderdeel": "tools voor getallen", "stap": 3, "aan": true,
+  "verhelpt": "getallen en materiaalwaarden uit het geheugen van het model",
+  "bewijs": "stap 2: nep-gokker zonder tool scoort 0 %, met tool 100 %"},
+ {"onderdeel": "rubric uit de kennisbank", "stap": 4, "aan": true,
+  "verhelpt": "beoordelen op eigen criteria in plaats van de rubric",
+  "bewijs": "stap 4: de agent haalt eerst de rubric op; elk punt hoort bij R1-R4"},
+ {"onderdeel": "geheugen alleen met bewijs", "stap": 5, "aan": true,
+  "verhelpt": "een fout oordeel uit versie 0.1 werkt door in versie 1.0",
+  "bewijs": "stap 5, controle 'punt zonder bewijs wordt niet bewaard'"},
+ {"onderdeel": "verificateur", "stap": 6, "aan": true,
+  "verhelpt": "verzonnen punten met getallen die nergens uit een tool komen",
+  "bewijs": "meet met: python agent.py --ablatie verificateur"},
+ {"onderdeel": "hook op het uitvoerformaat", "stap": 7, "aan": true,
+  "verhelpt": "feedback zonder bewijs of met een ontbrekend criterium",
+  "bewijs": "meet met: python agent.py --ablatie hook"},
+ {"onderdeel": "docentpoort", "stap": 6, "aan": true,
+  "verhelpt": "feedback naar de student zonder dat de docent het zag",
+  "bewijs": "stap 6, controle 'alleen met j gaat er iets naar de student'"}
+]

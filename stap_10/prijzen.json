@@ -1,0 +1,8 @@
+{
+ "_uitleg": "Prijs in euro per miljoen tokens (invoer en uitvoer). Vul de actuele prijzen in uit de prijslijst van je aanbieder of het contract van je hogeschool. null = onbekend: dan rapporteert de batch alleen tokens. Een abonnement of een lokaal model rekent niet per token: zet dan 0 en reken de vaste kosten apart.",
+ "nep": {"in": 0, "uit": 0},
+ "claudecode": null,
+ "anthropic:claude-opus-5-5": null,
+ "anthropic:claude-haiku-5-5": null,
+ "openai:llama3.2@http://127.0.0.1:11434/v1": {"in": 0, "uit": 0}
+}

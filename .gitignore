@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+geheugen/
+geheugen_controle/
+resultaten.json
+rapport.json
+wachtrij.json
+wachtrij.html
+mcp_server.log
+*.bak*

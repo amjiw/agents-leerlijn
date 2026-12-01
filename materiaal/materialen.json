@@ -1,0 +1,9 @@
+{
+ "_bron": "Indicatieve waarden voor lesgebruik (dikte tot 16 mm). Controleer voor echt werk de norm of het materiaalcertificaat.",
+ "S235JR": {"soort": "constructiestaal", "vloeigrens_MPa": 235, "treksterkte_MPa": 360, "E_GPa": 210, "dichtheid_kg_m3": 7850},
+ "S355J2": {"soort": "constructiestaal", "vloeigrens_MPa": 355, "treksterkte_MPa": 470, "E_GPa": 210, "dichtheid_kg_m3": 7850},
+ "C45":    {"soort": "veredelingsstaal (genormaliseerd)", "vloeigrens_MPa": 430, "treksterkte_MPa": 650, "E_GPa": 210, "dichtheid_kg_m3": 7850},
+ "42CrMo4": {"soort": "veredelingsstaal (veredeld)", "vloeigrens_MPa": 750, "treksterkte_MPa": 1000, "E_GPa": 210, "dichtheid_kg_m3": 7850},
+ "AlMgSi1": {"soort": "aluminium (EN AW-6082 T6)", "vloeigrens_MPa": 260, "treksterkte_MPa": 310, "E_GPa": 70, "dichtheid_kg_m3": 2700},
+ "RVS304": {"soort": "roestvast staal (1.4301)", "vloeigrens_MPa": 210, "treksterkte_MPa": 520, "E_GPa": 200, "dichtheid_kg_m3": 7900}
+}

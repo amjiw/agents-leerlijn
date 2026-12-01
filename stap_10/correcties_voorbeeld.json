@@ -1,0 +1,10 @@
+[
+ {"datum": "2026-09-14", "tcd": "groep 1", "criterium": "R1", "agent": "voldoet niet", "docent": "voldoet niet"},
+ {"datum": "2026-09-14", "tcd": "groep 1", "criterium": "R2", "agent": "voldoet", "docent": "voldoet niet"},
+ {"datum": "2026-09-21", "tcd": "groep 2", "criterium": "R3", "agent": "voldoet", "docent": "voldoet"},
+ {"datum": "2026-09-21", "tcd": "groep 2", "criterium": "R4", "agent": "voldoet niet", "docent": "voldoet"},
+ {"datum": "2026-10-05", "tcd": "groep 3", "criterium": "R1", "agent": "voldoet niet", "docent": "voldoet niet"},
+ {"datum": "2026-10-05", "tcd": "groep 3", "criterium": "R2", "agent": "voldoet niet", "docent": "voldoet niet"},
+ {"datum": "2026-10-12", "tcd": "groep 4", "criterium": "R3", "agent": "voldoet", "docent": "voldoet"},
+ {"datum": "2026-10-12", "tcd": "groep 4", "criterium": "R4", "agent": "voldoet niet", "docent": "voldoet niet"}
+]
