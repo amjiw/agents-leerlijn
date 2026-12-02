@@ -26,11 +26,11 @@ uit `../gedeeld/`; wat bij het ontwerpen hoort, staat in `kern/`:
 
 | Bestand in `kern/` | Wat het doet |
 |---|---|
-| `opdracht.json` | de ontwerpopdracht (fictief): belasting, onderdelen op de as, eisen E1–E5 |
+| `opdracht.json` | de ontwerpopdracht (fictief): belasting, onderdelen op de as, eisen E1–E6 |
 | `asmodel.py` | de as als parameters: controle, massa, doorsneden, 3D-net, STL; optioneel STEP met CadQuery |
 | `tekening.py` | werktekening (SVG, A3) met maten, doorsneden, titelblok en CONCEPT-stempel; maatcontrole |
 | `rekenen.py` | de sterkteberekening (de referentie voor je eigen tool) en de momentenlijn |
-| `eisen.py` | toetst een ontwerp aan E1–E5 |
+| `eisen.py` | toetst een ontwerp aan E1–E6 |
 | `tcd.py` | de ontwerpmap en het TCD (HTML met 3D-viewer) |
 | `ontwerptools.py`, `agentbasis.py` | de gereedschapskist en de agentlus uit O3, als bouwsteen voor O4 en verder |
 | `kennis.py`, `kennis/` | kennisbank: ontwerpregels, lescatalogus lagers, spieën (DIN 6885), componenten (O4) |

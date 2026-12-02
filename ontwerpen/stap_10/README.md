@@ -11,7 +11,7 @@ python ontwerp_tcd.py
 
 python maak_varianten.py --aantal 5 --seed 2027
   student 01: 1.1 kW, 50 omw/min, S355J2, kettingwiel: d_min 23.1 mm, optimum 2.15 kg, lager 6205
-  student 02: 1.5 kW, 40 omw/min, C45, kettingwiel: d_min 26.5 mm, optimum 3.392 kg, lager 6207
+  student 02: 1.5 kW, 40 omw/min, C45, kettingwiel: d_min 26.5 mm, optimum 3.412 kg, lager 6306
   ...
 ```
 

@@ -1,4 +1,4 @@
-"""eisen.py - controleert een asontwerp tegen de eisen E1..E5 uit opdracht.json. Rekent met code, niet met een model."""
+"""eisen.py - controleert een asontwerp tegen de eisen E1..E6 uit opdracht.json. Rekent met code, niet met een model."""
 import asmodel as AM
 
 
@@ -52,4 +52,16 @@ def controleer(p, opd=None, d_min=None):
         buren = [seg[j]["diameter_mm"] for j in (i_kw - 1, i_kw + 1) if 0 <= j < len(seg)]
         h = (max(buren) - seg[i_kw]["diameter_mm"]) / 2 if buren else 0
         uit.append({"id": "E5", "ok": h >= 1.5, "toelichting": f"hoogste schouder naast het kettingwiel: {_n(h)} mm (eis ≥ 1,5 mm)"})
+    # E6: elk lager tegen een schouder met een vlak aanlegvlak (naast de afronding van het lager)
+    h_min = opd.get("lagerschouder_min_mm", 2.0)
+    i_lagers = [i for i, s in enumerate(seg) if "lager" in s.get("naam", "").lower()]
+    te_laag = []
+    for i in i_lagers:
+        buren = [seg[j]["diameter_mm"] for j in (i - 1, i + 1) if 0 <= j < len(seg)]
+        h = (max(buren) - seg[i]["diameter_mm"]) / 2 if buren else 0
+        if h < h_min:
+            te_laag.append(f"{seg[i].get('naam', i)}: {_n(h)} mm")
+    uit.append({"id": "E6", "ok": bool(i_lagers) and not te_laag,
+                "toelichting": (f"lagerschouder te laag (eis ≥ {_n(h_min)} mm): " + ", ".join(te_laag)) if te_laag
+                else f"elk lager ligt tegen een schouder van ≥ {_n(h_min)} mm" if i_lagers else "geen lagerzitting gevonden"})
     return uit

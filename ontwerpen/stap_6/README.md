@@ -6,9 +6,9 @@ ontwerp doorgaat of naar de docent gaat. Het TCD krijgt hoofdstuk 6 met momenten
 Duur: 2 uur.
 
 ```
-python agent.py --belastinggeval kettingwiel   -> FEM = hand (RA 2865 N), doorbuiging 0,044 mm, hoek 0,00095 rad -> akkoord
-python agent.py --belastinggeval tandwiel      -> hoek 0,00101 rad > 0,001                                    -> naar de docent
-python agent.py --belastinggeval riemschijf    -> sterk genoeg (onder het wiel 116 MPa), maar 0,109 mm en 0,0024 rad -> naar de docent
+python agent.py --belastinggeval kettingwiel   -> FEM = hand (RA 2865 N), doorbuiging 0,037 mm, hoek 0,00082 rad -> akkoord
+python agent.py --belastinggeval tandwiel      -> doorbuiging 0,040 mm, hoek 0,00087 rad                      -> akkoord
+python agent.py --belastinggeval riemschijf    -> sterk genoeg (onder het wiel 116 MPa), doorbuiging 0,093 mm, maar hoek 0,0021 rad -> naar de docent
 ```
 
 ## Theorie in het kort → in je code
@@ -38,12 +38,13 @@ python agent.py --model claudecode --belastinggeval tandwiel
 - **De handberekening en FEM zijn het eens** over reactiekrachten en moment (< 0,1 %). Dat is de verificatie: twee
   onafhankelijke methoden, dezelfde uitkomst.
 - **FEM vindt wat de handberekening niet kan vinden.** Bij de riemschijf is de as sterk genoeg (σ<sub>v</sub> onder het wiel 116 MPa,
-  hoogste waarde 163 MPa in de koppelingstap, toelaatbaar 215 MPa), maar te slap: de doorbuiging en de scheefstand in lager A zijn te groot. Dat los je niet op
+  hoogste waarde 163 MPa in de koppelingstap, toelaatbaar 215 MPa), maar te slap: de scheefstand in lager A is twee keer te groot (de doorbuiging haalt de grens net). Dat los je niet op
   met een iets dikkere as. Een kortere lagerafstand, een grotere boring of een ander lagertype kan wel. Dat is een
   ontwerpbeslissing voor de docent of de student, niet voor de agent.
-- **Het tandwiel faalt op 1 %.** De poort kent geen "bijna". Precies daar is een mens nodig. Ook Claude als
-  verificatie-agent keurde in onze proef af: "S2 voldoet niet: hoekverdraaiing in de lagers 0,001 rad", met de
-  vergelijking hand/FEM (0,02 %) erbij.
+- **Een montage-eis verandert de stijfheid.** Met het oude tussenstuk Ø32 faalde het tandwiel op 1 % (hoek 0,00101 rad);
+  Claude keurde het toen als verificatie-agent ook af, met de vergelijking hand/FEM (0,02 %) erbij. Eis E6 (een
+  lagerschouder van minstens 2 mm) maakte het tussenstuk Ø34, en nu is de hoek 0,00087 rad: akkoord. Draai na elke
+  wijziging de hele keten opnieuw; een eis werkt vaak door op plaatsen waar je hem niet verwacht.
 
 ## Valkuilen
 

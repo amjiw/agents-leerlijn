@@ -2,7 +2,7 @@
 
   python vrijgeven.py --naam "Naam docent" --akkoord
 
-Eerst draaien alle controles op het ontwerp in de ontwerpmap: eisen E1-E5, sterkte (doorsnede om de 2,5 mm),
+Eerst draaien alle controles op het ontwerp in de ontwerpmap: eisen E1-E6, sterkte (doorsnede om de 2,5 mm),
 stijfheid, maatcontrole en tekencontrole. Slaagt er één niet, dan wordt er niets vrijgegeven. Bij vrijgave krijgt de
 tekening een groen stempel met naam en datum, en hoofdstuk 9 van het TCD wordt bijgewerkt.
 """
@@ -31,7 +31,7 @@ def controles():
     r = RK.uit_opdracht(opd, AM.materialen())
     uit, fout = [], []
     e = EI.controleer(p, opd, r["d_min_mm"])
-    (uit if all(x["ok"] for x in e) else fout).append("eisen E1-E5 " + ("voldoen" if all(x["ok"] for x in e) else
+    (uit if all(x["ok"] for x in e) else fout).append("eisen E1-E6 " + ("voldoen" if all(x["ok"] for x in e) else
                                                        "voldoen niet: " + ", ".join(x["id"] for x in e if not x["ok"])))
     # sterkte en stijfheid met dezelfde controle als de optimalisatie (stap O8), voor dit ontwerp
     pos = AM.lagerposities(p)

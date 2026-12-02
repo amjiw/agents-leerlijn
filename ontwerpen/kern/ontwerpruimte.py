@@ -3,7 +3,7 @@
 Keuzes: lagerboring (lager uit de catalogus), boring van het kettingwiel, boring van de koppeling en de diameter van
 het tussenstuk. De schouder is altijd 3 mm hoger dan de kettingwielzitting; de lengtes komen uit de opdracht.
 Doel: zo licht mogelijk (as plus twee lagers), binnen alle eisen:
-  M montage: koppeling ≤ lager < tussenstuk − 1 ≤ kettingwiel − 2 (alles schuift er van rechts overheen, met schouders)
+  M montage: koppeling ≤ lager, lager + 2 × lagerschouder ≤ tussenstuk ≤ kettingwiel − 1 (alles schuift er van rechts overheen, met schouders)
   N spieën volgens DIN 6885 voor kettingwiel en koppeling
   S sterkte: von Mises ≤ Re / S in elke doorsnede (om de 2,5 mm, met spiebanen)
   L lagerlevensduur ≥ de eis uit de kennisbank
@@ -56,8 +56,9 @@ def evalueer(opd, keuzes):
     s = []
     if not cb <= lb:
         s.append(f"M: koppelingsboring {cb} moet ≤ lagerboring {lb} (het lager schuift over de koppelingstap)")
-    if not lb + 2 <= dt:
-        s.append(f"M: tussenstuk Ø{dt} moet ≥ lagerboring + 2 = {lb + 2} (schouder voor lager B)")
+    h_min = opd.get("lagerschouder_min_mm", 2.0)
+    if not lb + 2 * h_min <= dt:
+        s.append(f"M: tussenstuk Ø{dt} moet ≥ lagerboring + 2 × lagerschouder = {lb + 2 * h_min:g} (schouder voor lager B, E6)")
     if not dt <= kb - 1:
         s.append(f"M: tussenstuk Ø{dt} moet ≤ kettingwielboring − 1 = {kb - 1} (het wiel schuift over het tussenstuk)")
     for naam, d in (("kettingwiel", kb), ("koppeling", cb)):

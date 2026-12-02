@@ -35,7 +35,7 @@ def materialen():
 def standaard_as(opd=None):
     """De as die precies uit de componenten van de opdracht volgt (het voorbeeldontwerp)."""
     opd = opd or opdracht()
-    diam = {"schouder": 38, "tussenstuk": 32}
+    diam = {"schouder": 38, "tussenstuk": 34}     # tussenstuk: 2 mm schouder voor lager B (E6)
     seg, spie = [], []
     for i, c in enumerate(opd["componenten"]):
         seg.append({"naam": c["naam"], "lengte_mm": c["lengte_mm"], "diameter_mm": c.get("boring_mm", diam.get(c["soort"]))})
@@ -107,6 +107,40 @@ def contour(p):
         if q != schoon[-1]:
             schoon.append(q)
     return schoon
+
+
+NORMSTRALEN = (0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.6, 2.0, 2.5, 3.0)
+
+
+def afrondingen(p):
+    """De afronding (holle straal) in elke schouder, en of de gewenste straal daar past.
+
+    Gewenst is p["afronding_mm"] (standaard 1 mm). Per schouder wordt de grootste normstraal gekozen die
+    - hoogstens de halve schouderhoogte is, zodat er een vlak aanlegvlak overblijft (lager, naaf);
+    - minstens 1 mm vrij blijft van een spiebaan in het dunne segment.
+    Let op: aan een lagerzitting moet de straal ook kleiner zijn dan de afronding van het lager (r_s in de catalogus)."""
+    seg, g = p["segmenten"], grenzen(p)
+    R0 = p.get("afronding_mm", 1.0)
+    uit = []
+    for i in range(len(seg) - 1):
+        d1, d2 = seg[i]["diameter_mm"], seg[i + 1]["diameter_mm"]
+        if d1 == d2:
+            continue
+        x = g[i][1]
+        klein = i if d1 < d2 else i + 1
+        h = abs(d1 - d2) / 2
+        ruimte = seg[klein]["lengte_mm"]
+        for k in p.get("spiebanen", []):
+            if k["segment"] == klein:
+                ruimte = min(ruimte, (seg[klein]["lengte_mm"] - k["lengte_mm"]) / 2)
+        grens = min(R0, h / 2, ruimte - 1)
+        R = max([r for r in NORMSTRALEN if r <= grens + 1e-9], default=0)
+        reden = ("past" if R >= R0 else
+                 f"verkleind: schouder {h:g} mm hoog, hoogstens de helft" if h / 2 < R0 else
+                 "verkleind: te dicht bij de spiebaan")
+        uit.append({"x": x, "segment_klein": klein, "kant": "links" if klein == i else "rechts",
+                    "r_klein": seg[klein]["diameter_mm"] / 2, "h": h, "R_gewenst": R0, "R": R, "reden": reden})
+    return uit
 
 
 def spievolume(k):

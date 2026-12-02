@@ -8,8 +8,8 @@ combinaties afgezocht). Het TCD krijgt hoofdstuk 8. Duur: 2 uur.
 ```
 python evalueer.py
 model                     juist      gap  evaluaties   (systematisch: 780 evaluaties per opdracht)
-nep                        100%    0.1 %        14.4
-nep-gokker                  12%    0.0 %         0.0
+nep                        100%    0.1 %        15.6
+nep-gokker                   0%        -         0.0
 ```
 
 ## Theorie in het kort → in je code
@@ -32,7 +32,8 @@ nep-gokker                  12%    0.0 %         0.0
 | tussenstuk | Ø27 … Ø39 mm | sterkte, doorbuiging ≤ 0,1 mm, hoek ≤ 0,001 rad |
 
 Doel: zo licht mogelijk (as plus twee lagers). Voor de basisopdracht vindt de systematische methode 2,295 kg (lager
-6205, tussenstuk Ø32) tegen 2,519 kg voor het ontwerp uit stap O3: 9 % lichter.
+6205, tussenstuk Ø32) tegen 2,674 kg voor het ontwerp uit stap O3: 14 % lichter. Met lager 6205 (boring 25)
+is Ø32 ruim genoeg voor de lagerschouder van eis E6 (3,5 mm).
 
 ## Bouwen
 

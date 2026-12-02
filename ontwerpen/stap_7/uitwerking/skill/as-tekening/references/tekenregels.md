@@ -10,6 +10,8 @@
 Achtergrond:
 
 - Europese projectie (symbool in het titelblok). De as is getekend in vooraanzicht met de hartlijn als streep-stippellijn.
-- Spiebanen: gedeeltelijke doorsnede in het vooraanzicht plus een doorsnede (B–B, C–C) met de diepte t1.
+- Spiebanen: verborgen lijn (gestreept) in het vooraanzicht plus een doorsnede (A–A, B–B) met de diepte t1. De snijlijn heeft aan beide uiteinden een hoofdletter.
+- Afrondingen in elke schouder: algemene straal in het titelblok, een kleinere straal met eigen maat. Hoogstens de halve schouderhoogte, en aan een lagerzitting kleiner dan de afronding van het lager.
+- Maathulplijnen 2 mm voorbij de maatlijn; pijlpunten gesloten en gevuld, ongeveer 3 mm lang.
 - Afschuiningen als notitie ("2× 1 × 45°") en de algemene toleranties in het titelblok.
 - De maatcontrole in `maak_tekening` meet elke maat terug in het 3D-model; deze Skill controleert de tekening zelf.

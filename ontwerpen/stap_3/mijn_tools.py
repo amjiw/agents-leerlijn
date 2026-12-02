@@ -21,7 +21,7 @@ STAAT = {"as": None, "berekening": None, "Re_MPa": None, "veiligheid": None}
 
 def lees_opdracht() -> dict:
     """De ontwerpopdracht: belasting, materiaal (met vloeigrens), de onderdelen die op de as komen (met boring en
-    zittinglengte) en de eisen E1..E5. Lees dit eerst."""
+    zittinglengte) en de eisen E1..E6. Lees dit eerst."""
     opd = {k: v for k, v in AM.opdracht().items() if not k.startswith("_")}
     mat = AM.materialen()[opd["materiaal"]]
     opd["materiaal"] = {"naam": opd["materiaal"], "vloeigrens_MPa": mat["vloeigrens_MPa"], "dichtheid_kg_m3": mat["dichtheid_kg_m3"]}
@@ -55,8 +55,8 @@ def maak_as(segmenten: list, spiebanen: list = None, afschuining_mm: float = 1.0
 
 
 def controleer_eisen() -> dict:
-    """Toets de huidige as aan de eisen E1..E5 uit de opdracht (lagerafstand, positie kettingwiel, boringen,
-    minimale diameter, schouder). Doe eerst minimale_asdiameter en maak_as."""
+    """Toets de huidige as aan de eisen E1..E6 uit de opdracht (lagerafstand, positie kettingwiel, boringen,
+    minimale diameter, schouder bij het kettingwiel, lagerschouders). Doe eerst minimale_asdiameter en maak_as."""
     if STAAT["as"] is None:
         return {"fout": "er is nog geen as: roep eerst maak_as aan"}
     d_min = STAAT["berekening"]["d_min_mm"] if STAAT["berekening"] else None

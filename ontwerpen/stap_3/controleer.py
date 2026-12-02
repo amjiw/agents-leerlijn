@@ -67,14 +67,14 @@ antwoord, _, aanroepen = A.agent(model_naam="nep", toon=False)
 namen = [a["tool"] for a in aanroepen]
 check(namen == ["lees_opdracht", "minimale_asdiameter", "maak_as", "controleer_eisen", "doorsnede", "maak_tekening"],
       f"de agent riep {len(namen)} tools aan in de verwachte volgorde", f"kreeg {namen}; kijk welke tool een fout gaf")
-check("5 van 5" in antwoord and "71,0" in antwoord, f"eindantwoord: {antwoord[:90]!r}...", "het antwoord neemt de getallen uit jouw tools over")
+check("6 van 6" in antwoord and "71,0" in antwoord, f"eindantwoord: {antwoord[:90]!r}...", "het antwoord neemt de getallen uit jouw tools over")
 pad = A.schrijf_tcd()
 tekst = pad.read_text(encoding="utf-8") if pad else ""
 check(all(k in tekst for k in ("1. Opdracht en eisen", "2. Belastingen", "3. 3D-model", "<svg", "concept, gemaakt met een AI-agent")),
       "het TCD heeft hoofdstuk 1 t/m 3 met tekening en AI-label", "schrijf_tcd gebruikt de STAAT van de tools")
 antwoord, _, aanroepen = A.agent(model_naam="nep-slordig", toon=False)
 namen = [a["tool"] for a in aanroepen]
-check(namen.count("maak_as") == 2 and "5 van 5" in antwoord, "een fout eerste ontwerp wordt na controleer_eisen verbeterd",
+check(namen.count("maak_as") == 2 and "6 van 6" in antwoord, "een fout eerste ontwerp wordt na controleer_eisen verbeterd",
       "de agent moet de uitkomst van controleer_eisen kunnen lezen; die tool hoort al te werken")
 
 

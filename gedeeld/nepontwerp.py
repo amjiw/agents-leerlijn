@@ -114,7 +114,7 @@ def _parameterset(model, tekst):
 # ------------------------------------------------------------------ O3
 def _ontwerpvoorstel(opd, d_min, slordig=False):
     """Zo zou een constructeur de as indelen: zittingen = boring, schouder 3 mm boven het kettingwiel,
-    tussenstuk dikker dan het lager maar dunner dan het kettingwiel (dan schuift het wiel erover)."""
+    tussenstuk minstens 2 × de lagerschouder dikker dan het lager maar dunner dan het kettingwiel (dan schuift het wiel erover)."""
     boring = {c["soort"]: c.get("boring_mm") for c in opd["componenten"]}
     seg, spie = [], []
     for i, c in enumerate(opd["componenten"]):
@@ -123,7 +123,7 @@ def _ontwerpvoorstel(opd, d_min, slordig=False):
         elif c["soort"] == "schouder":
             d = boring["kettingwiel"] + 3
         else:
-            d = max(boring["lager"] + 2, math.ceil(d_min))
+            d = max(boring["lager"] + 2 * math.ceil(opd.get("lagerschouder_min_mm", 2.0)), math.ceil(d_min))
         lengte = c["lengte_mm"] - (10 if slordig and c["soort"] == "tussenstuk" else 0)
         seg.append({"naam": c["naam"], "lengte_mm": lengte, "diameter_mm": d})
         if "spie" in c:
@@ -355,7 +355,7 @@ def _optimaliseer(model, tekst):
     if not geprobeerd:
         b = {c["soort"]: c.get("boring_mm") for c in opd["componenten"]}
         start = {"lager_boring": b["lager"], "kettingwiel_boring": b["kettingwiel"], "koppeling_boring": b["koppeling"]}
-        start["tussenstuk_d"] = min(max(start["lager_boring"] + 2, 27), start["kettingwiel_boring"] - 1)
+        start["tussenstuk_d"] = min(max(start["lager_boring"] + 2 * math.ceil(opd.get("lagerschouder_min_mm", 2.0)), 27), start["kettingwiel_boring"] - 1)
         return _actie("evalueer_ontwerp", "Beginnen bij de onderdelen uit de opdracht.", **start)
     haalbaar = [(k, o) for k, o in geprobeerd if o.get("haalbaar")]
     if not haalbaar and len(geprobeerd) < 40:
@@ -400,10 +400,10 @@ def _herstel(k, o, ruimte, opd):
     if s.startswith("M: koppelingsboring"):
         k["koppeling_boring"] = max([c for c in ruimte["koppeling_boring"] if c <= lb], default=cb)
     elif "lagerboring + 2" in s:
-        k["tussenstuk_d"] = lb + 2
+        k["tussenstuk_d"] = lb + 2 * math.ceil(opd.get("lagerschouder_min_mm", 2.0))
     elif "kettingwielboring" in s:
         nieuw = _stapje(ruimte, "kettingwiel_boring", kb, +1)
-        if dt - 1 >= lb + 2:
+        if kb - 1 >= lb + 2 * math.ceil(opd.get("lagerschouder_min_mm", 2.0)):
             k["tussenstuk_d"] = kb - 1
         elif nieuw:
             k["kettingwiel_boring"] = nieuw

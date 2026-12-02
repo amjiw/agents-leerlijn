@@ -53,7 +53,7 @@ Stoppen doe je met Ctrl+C in de terminal.
 |---|---|---|
 | 3D-model | de halve contour van de as wordt rond de hartlijn gewenteld, zoals in een CAD-pakket | O3 |
 | Werktekening | getekend uit dezelfde parameters; elke maat wordt teruggemeten in het 3D-model (maatcontrole) | O3, O7 |
-| Eisen E1–E5 | gewone code toetst het ontwerp aan de opdracht; een model hoeft dat niet te "vinden" | O3 |
+| Eisen E1–E6 | gewone code toetst het ontwerp aan de opdracht; een model hoeft dat niet te "vinden" | O3 |
 | d<sub>min</sub> | statische sterkteberekening | O1 |
 | TCD | elke stap schrijft een hoofdstuk in `ontwerpen/mijn_ontwerp/` | alle |
 

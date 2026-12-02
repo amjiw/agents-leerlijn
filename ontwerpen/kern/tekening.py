@@ -64,7 +64,7 @@ def teken(p, titel="As", tekeningnr="", materiaal="", d_min=None, schaal=None, s
     tekst(tx + 112, ty + 6.5, f"Tekeningnr. {tekeningnr}", 3.2, anker="start")
     tekst(tx + 2, ty + 15.5, f"Materiaal: {materiaal}", 3.2, anker="start")
     tekst(tx + 112, ty + 15.5, f"Schaal {schaaltekst}", 3.2, anker="start")
-    tekst(tx + 2, ty + 24.5, "Maten in mm · algemene toleranties ISO 2768-m · niet bemaatte afschuiningen 0,5 × 45°", 2.6, anker="start")
+    tekst(tx + 2, ty + 24.5, "Maten in mm · algemene toleranties ISO 2768-m · niet bemaatte afrondingen R" + _nl(p.get("afronding_mm", 1.0)), 2.6, anker="start")
     tekst(tx + 112, ty + 24.5, "Formaat A3", 3.2, anker="start")
     tekst(tx + 2, ty + 33.5, "Getekend: agent (concept) · gecontroleerd: — · vrijgegeven: —", 2.8, anker="start")
     # projectiesymbool (Europese projectie): kegel van opzij en cirkels
@@ -95,9 +95,36 @@ def teken(p, titel="As", tekeningnr="", materiaal="", d_min=None, schaal=None, s
         xa = max(xa, gb)
     # contour boven en onder
     pts = AM.contour(p)
+    afr = {round(a["x"], 6): a for a in AM.afrondingen(p)}
     for teken_ in (1, -1):
-        punten = " ".join(f"{px(x):.2f},{Y0 - teken_ * s * r:.2f}" for x, r in pts[1:-1])
-        el.append(f'<polyline points="{punten}" fill="none" stroke="{DONKER}" stroke-width="0.7"/>')
+        # de contour als pad; in elke schouder een boog met de afronding (de hoek ligt aan de kant van het dunne segment)
+        yv = lambda r: Y0 - teken_ * s * r
+        d, vorige = [], None
+        for x, r in pts[1:-1]:
+            a = afr.get(round(x, 6))
+            if a and a["R"] > 0 and abs(r - a["r_klein"]) < 1e-9:
+                R, sweep = a["R"], 0 if teken_ == 1 else 1
+                if a["kant"] == "links":          # dun segment links: eerst over de cilinder, dan omhoog langs het vlak
+                    d += [f"L {px(x - R):.2f} {yv(r):.2f}", f"A {s * R:.2f} {s * R:.2f} 0 0 {sweep} {px(x):.2f} {yv(r + R):.2f}"]
+                else:                             # dun segment rechts: langs het vlak omlaag, dan de cilinder op
+                    d += [f"L {px(x):.2f} {yv(r + R):.2f}", f"A {s * R:.2f} {s * R:.2f} 0 0 {sweep} {px(x + R):.2f} {yv(r):.2f}"]
+            else:
+                d.append(f"{'M' if not d else 'L'} {px(x):.2f} {yv(r):.2f}")
+        el.append(f'<path d="{" ".join(d)}" fill="none" stroke="{DONKER}" stroke-width="0.7"/>')
+    # afrondingen kleiner dan de algemene straal krijgen een eigen maat met aanhaallijn
+    R_alg = p.get("afronding_mm", 1.0)
+    for a in afr.values():
+        if 0 < a["R"] < R_alg:
+            dx = -1 if a["kant"] == "links" else 1
+            hoek = math.radians(45)
+            ax = px(a["x"] + dx * a["R"] * (1 - math.cos(hoek)))
+            ay = py(a["r_klein"] + a["R"] * (1 - math.sin(hoek)))
+            r_groot = a["r_klein"] + a["h"]
+            kx, ky = ax + dx * 7, py(r_groot) - 16
+            el.append(f'<polyline points="{ax:.2f},{ay:.2f} {kx:.2f},{ky:.2f} {kx + dx * 9:.2f},{ky:.2f}" fill="none" '
+                      f'stroke="{DONKER}" stroke-width="0.25" marker-start="url(#pijlz)"/>')
+            tekst(kx + (0.5 if dx > 0 else -0.5), ky - 1, f"R{_nl(a['R'])}", 3, anker="start" if dx > 0 else "end")
+        maten.append({"maat": f"afronding x = {_nl(a['x'])}", "waarde": a["R"]})
     # verticale lijnen: uiteinden, afschuiningen, schouders
     for (x1, r1), (x2, r2) in zip(pts, pts[1:]):
         if x1 == x2 and min(r1, r2) > 0:
@@ -125,12 +152,13 @@ def teken(p, titel="As", tekeningnr="", materiaal="", d_min=None, schaal=None, s
         el.append(f'<polyline points="{px(a):.2f},{py(r):.2f} {px(a):.2f},{py(r - k["diepte_mm"]):.2f} '
                   f'{px(b2):.2f},{py(r - k["diepte_mm"]):.2f} {px(b2):.2f},{py(r):.2f}" fill="none" stroke="{DONKER}" stroke-width="0.35" '
                   f'stroke-dasharray="2 1"/>')                    # verborgen lijn: de spiebaan is niet direct zichtbaar
-        letter = "BCDEFG"[j]
+        letter = "ABCDEF"[j]
         # doorsnedelijn
         for yy in (py(r) - 4, py(-r) + 4):
             lijn(px(xm), yy - 2.5 if yy < Y0 else yy, px(xm), yy if yy < Y0 else yy + 2.5, w=0.7)
         lijn(px(xm), py(r) - 4, px(xm), py(-r) + 4, w=0.2, extra='stroke-dasharray="6 1 1 1"')   # snijlijn (dun)
         tekst(px(xm) + 2, py(r) - 6, letter, 3.5)
+        tekst(px(xm) + 2, py(-r) + 7, letter, 3.5)
         # de doorsnede zelf, boven het aanzicht
         cx, cy, R = px(xm), 38, s * r
         R2 = max(R, 9)
@@ -161,9 +189,13 @@ def teken(p, titel="As", tekeningnr="", materiaal="", d_min=None, schaal=None, s
         maten.append({"maat": f"Ø segment {i}", "waarde": sg["diameter_mm"]})
     # kettingmaten en totale lengte onder het aanzicht
     y1, y2 = py(-D / 2) + 10, py(-D / 2) + 20
-    for (x0, x1), sg in zip(g, seg):
-        for x in (x0, x1):
-            lijn(px(x), py(-sg["diameter_mm"] / 2) + 1, px(x), y2 + 1.5, GRIJS, 0.2)
+    # maathulplijn: 1 mm vrij van de contour en 2 mm voorbij de maatlijn waar hij bij hoort. Alleen de uiteinden
+    # (x = 0 en x = L) horen ook bij de totale lengte en lopen door tot voorbij die maatlijn.
+    def r_onder(x):
+        return max(sg["diameter_mm"] / 2 for (a, b), sg in zip(g, seg) if a - 1e-9 <= x <= b + 1e-9)
+    for x in sorted({round(v, 6) for ab in g for v in ab}):
+        eind = y2 + 2 if x in (0, round(L, 6)) else y1 + 2
+        lijn(px(x), py(-r_onder(x)) + 1, px(x), eind, GRIJS, 0.2)
     for i, ((x0, x1), sg) in enumerate(zip(g, seg)):
         maatlijn(px(x0), y1, px(x1), y1, _nl(sg["lengte_mm"]))
         maten.append({"maat": f"lengte segment {i}", "waarde": sg["lengte_mm"]})
@@ -174,10 +206,10 @@ def teken(p, titel="As", tekeningnr="", materiaal="", d_min=None, schaal=None, s
         if sg.get("naam"):
             tekst(px((x0 + x1) / 2), y2 + 7 + 3.5 * (i % 2), sg["naam"], 2.4, GRIJS)
 
-    defs = (f'<defs><marker id="pijl" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" '
-            f'orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="{BLAUW}"/></marker>'
-            f'<marker id="pijlz" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" '
-            f'orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="{DONKER}"/></marker>'
+    # pijlpunt: gesloten en gevuld, 3 mm lang, tophoek 30° (breedte 2 · 3 · tan 15° = 1,6 mm), vaste maat in mm
+    pijl = lambda naam, kl: (f'<marker id="{naam}" viewBox="0 0 3 1.6" refX="3" refY="0.8" markerWidth="3" markerHeight="1.6" '
+                             f'markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L3,0.8 L0,1.6 z" fill="{kl}"/></marker>')
+    defs = (f'<defs>{pijl("pijl", BLAUW)}{pijl("pijlz", DONKER)}'
             f'<pattern id="arcering" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
             f'<line x1="0" y1="0" x2="0" y2="2" stroke="{DONKER}" stroke-width="0.25"/></pattern></defs>')
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {B} {H}" width="{B}mm" height="{H}mm" '

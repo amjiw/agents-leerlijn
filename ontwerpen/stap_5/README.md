@@ -42,7 +42,7 @@ gewijzigd. Met `--opnieuw` ga je terug naar de oorspronkelijke opdracht.
 
 ## Wat valt op?
 
-- **De agent verandert alleen wat nodig is.** De koppelingstap wordt Ø28; de tussenas (Ø32) is nog steeds dik genoeg
+- **De agent verandert alleen wat nodig is.** De koppelingstap wordt Ø28; het tussenstuk (Ø34) is nog steeds dik genoeg
   voor d<sub>min</sub> = 25,9 mm. Revisie B noemt precies één wijziging.
 - **De tweede keer gebeurt er niets.** Het geheugen zegt dat WV-01 verwerkt is. Een agent zonder geheugen zou het
   verzoek opnieuw uitvoeren, of erger, een nieuwe revisie maken van hetzelfde.

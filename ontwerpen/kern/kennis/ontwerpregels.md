@@ -18,9 +18,12 @@ binnen het segment.
 
 ## Schouders en afschuiningen
 
-Een naaf (kettingwiel, koppeling) ligt axiaal vast tegen een schouder van minstens 1,5 mm hoog. Lagers liggen tegen een
-schouder of een borgring volgens de catalogus. Asuiteinden krijgen een afschuining van 1 × 45° zodat naven en lagers
-er zonder beschadiging overheen schuiven.
+Een naaf (kettingwiel, koppeling) ligt axiaal vast tegen een schouder van minstens 1,5 mm hoog. Een lager ligt tegen
+een schouder van minstens 2 mm hoog (eis E6): de binnenring heeft een afronding van ongeveer 1 mm, en daarnaast moet
+een vlak aanlegvlak overblijven. De holle afronding in de schouder is hoogstens de halve schouderhoogte en kleiner
+dan de afronding van het lager. Voor echt werk: neem de minimale aanlegdiameter d_a uit de catalogus van de
+leverancier. Asuiteinden krijgen een afschuining van 1 × 45° zodat naven en lagers er zonder beschadiging overheen
+schuiven.
 
 ## Toelaatbare spanning
 
