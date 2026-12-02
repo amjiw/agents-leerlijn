@@ -1,17 +1,17 @@
 # Agents-leerlijn: bouw je eigen agent, stap voor stap
 
 Bij elk theoriehoofdstuk van de cursus bouw je een kleine uitbreiding aan een werkende agent. Je kiest één van twee
-sporen. Ze volgen dezelfde hoofdstukken en gebruiken dezelfde basis (`gedeeld/`: de lus, de modelkeuze, het nepmodel),
+routes. Ze volgen dezelfde hoofdstukken en gebruiken dezelfde basis (`gedeeld/`: de lus, de modelkeuze, het nepmodel),
 dus je kunt halverwege wisselen.
 
-| Spoor | Map | De agent | Nodig |
+| Route | Map | De agent | Nodig |
 |---|---|---|---|
 | **Beoordelen** | `stap_0` … `stap_10` (deze map) | geeft feedback op de berekeningen in een TCD van een student | alleen Python |
 | **Ontwerpen** | `ontwerpen/stap_0` … | ontwerpt een aandrijfas, maakt het 3D-model en de werktekening en vult zelf het TCD | alleen Python; CadQuery optioneel |
 
-Het spoor Ontwerpen staat beschreven in `ontwerpen/README.md`. Hieronder staat het spoor Beoordelen.
+De route Ontwerpen staat beschreven in `ontwerpen/README.md`. Hieronder staat de route Beoordelen.
 
-## Spoor Beoordelen
+## Route Beoordelen
 
 Het onderwerp is steeds hetzelfde: **feedback op de berekeningen in een technisch constructiedossier (TCD)**. Je werkt
 met een fictief voorbeeld-TCD van een ophangoog voor een hijsbalk (`materiaal/tcd_ophangoog.md`), waarin bewust twee
@@ -42,8 +42,8 @@ Elke stap duurt 1 tot 2 uur en heeft dezelfde opbouw:
 
 ## Twee manieren van bouwen
 
-- **Route A, zelf typen.** Je vult de TODO's zelf in. Het meest leerzaam als je wilt leren programmeren.
-- **Route B, bouwen met een coding-agent** (bijvoorbeeld Claude Code). Je laat de agent één TODO tegelijk invullen,
+- **Werkwijze A, zelf typen.** Je vult de TODO's zelf in. Het meest leerzaam als je wilt leren programmeren.
+- **Werkwijze B, bouwen met een coding-agent** (bijvoorbeeld Claude Code). Je laat de agent één TODO tegelijk invullen,
   leest wat hij schreef en legt het in je eigen woorden uit, en draait `controleer.py`. Dat is geen valsspelen:
   zo werken ontwikkelaars nu, en in hoofdstuk 7 leer je dit agentisch werken bewust in te richten. De regel is
   wel: je gaat pas door als je elke regel kunt uitleggen.
@@ -70,6 +70,6 @@ Download de map als zip: https://github.com/amjiw/agents-leerlijn/releases/lates
 
 ## Begin hier
 
-Spoor Beoordelen: open een terminal in deze map en volg `stap_0/README.md`. Spoor Ontwerpen: volg
+Route Beoordelen: open een terminal in deze map en volg `stap_0/README.md`. Route Ontwerpen: volg
 `ontwerpen/stap_0/README.md`. Wie alles wil nalopen: `python test_alles.py` draait
 de controles van alle uitwerkingen (en laat zien dat de startbestanden nog TODO's hebben).

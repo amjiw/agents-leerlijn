@@ -48,7 +48,7 @@ Probeer tussendoor `python mijn_agent.py`. Controleer daarna met `python control
 Open daarna `ontwerpen/mijn_ontwerp/tcd.html`. Hoofdstuk 1 en 2 zijn gevuld. Hoofdstuk 3 heb je in O0 zelf opgeslagen
 (of het staat nog op "leeg").
 
-**Route B (met een coding-agent).** Vraag bijvoorbeeld: *"Vul alleen TODO 1 in mijn_agent.py in en leg in drie
+**Werkwijze B (met een coding-agent).** Vraag bijvoorbeeld: *"Vul alleen TODO 1 in mijn_agent.py in en leg in drie
 zinnen uit waarom het moment maal 1000 moet."* Lees de code, draai `controleer.py`, en ga dan pas naar TODO 2.
 
 ## Waarom het stopwoord?

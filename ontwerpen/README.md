@@ -1,6 +1,6 @@
-# Spoor Ontwerpen: een agent die ontwerpt, tekent en het TCD vult
+# Route Ontwerpen: een agent die ontwerpt, tekent en het TCD vult
 
-In dit spoor bouw je een agent die **de aandrijfas van een rollenbaan** ontwerpt. Hij rekent de as door, maakt het
+In deze route bouw je een agent die **de aandrijfas van een rollenbaan** ontwerpt. Hij rekent de as door, maakt het
 3D-model en de werktekening, controleert alles met code en schrijft het TCD. Bij elk theoriehoofdstuk leert de agent
 één ding bij, en na elke stap is het TCD een hoofdstuk verder (`ontwerpen/mijn_ontwerp/tcd.html`).
 
@@ -20,7 +20,7 @@ De kern: **het taalmodel kiest, de code rekent, tekent en controleert.**
 | O9 | 9 Veiligheid | alleen parameters, nooit zelfgeschreven code uitvoeren; vrijgave alleen door een mens | 9 | klaar |
 | O10 | 10 Praktijk | één opdracht wordt een volledig TCD; unieke opdrachten per student met uitwerking | alle | klaar |
 
-De opbouw per stap is gelijk aan die in het spoor Beoordelen: een `README.md` met theorie gekoppeld aan de code,
+De opbouw per stap is gelijk aan die in de route Beoordelen: een `README.md` met theorie gekoppeld aan de code,
 startcode `mijn_....py` met TODO's, `controleer.py` en een `uitwerking/`. De lus, de modelkeuze en het nepmodel komen
 uit `../gedeeld/`; wat bij het ontwerpen hoort, staat in `kern/`:
 

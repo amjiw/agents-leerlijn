@@ -68,10 +68,13 @@ def teken(p, titel="As", tekeningnr="", materiaal="", d_min=None, schaal=None, s
     tekst(tx + 112, ty + 24.5, "Formaat A3", 3.2, anker="start")
     tekst(tx + 2, ty + 33.5, "Getekend: agent (concept) · gecontroleerd: — · vrijgegeven: —", 2.8, anker="start")
     # projectiesymbool (Europese projectie): kegel van opzij en cirkels
+    # rij van ty + 27 tot ty + 36: het symbool blijft 1,5 mm van beide lijnen af
     sx, sy = tx + 160, ty + 31.5
-    el.append(f'<polygon points="{sx - 9},{sy - 3} {sx - 3},{sy - 4.5} {sx - 3},{sy + 1.5} {sx - 9},{sy}" fill="none" stroke="{DONKER}" stroke-width="0.3"/>')
-    el.append(f'<circle cx="{sx + 4}" cy="{sy - 1.5}" r="3" fill="none" stroke="{DONKER}" stroke-width="0.3"/>')
-    el.append(f'<circle cx="{sx + 4}" cy="{sy - 1.5}" r="1.5" fill="none" stroke="{DONKER}" stroke-width="0.3"/>')
+    el.append(f'<polygon points="{sx - 9},{sy - 1.5} {sx - 3},{sy - 3} {sx - 3},{sy + 3} {sx - 9},{sy + 1.5}" fill="none" stroke="{DONKER}" stroke-width="0.3"/>')
+    el.append(f'<circle cx="{sx + 4}" cy="{sy}" r="3" fill="none" stroke="{DONKER}" stroke-width="0.3"/>')
+    el.append(f'<circle cx="{sx + 4}" cy="{sy}" r="1.5" fill="none" stroke="{DONKER}" stroke-width="0.3"/>')
+    for x1, x2 in ((sx - 10.5, sx - 1.5), (sx + 0, sx + 8)):
+        lijn(x1, sy, x2, sy, w=0.15, extra='stroke-dasharray="2 0.6 0.6 0.6"')
     # stempel
     if stempel is True:
         el.append(f'<rect x="{tx}" y="{ty - 14}" width="180" height="10" fill="none" stroke="{ROOD}" stroke-width="0.6"/>')
@@ -80,8 +83,16 @@ def teken(p, titel="As", tekeningnr="", materiaal="", d_min=None, schaal=None, s
         el.append(f'<rect x="{tx}" y="{ty - 14}" width="180" height="10" fill="none" stroke="#2e7d4f" stroke-width="0.6"/>')
         tekst(tx + 90, ty - 7.3, stempel, 3.6, "#2e7d4f", extra='font-weight="bold"')
 
-    # hartlijn
-    lijn(px(0) - 6, Y0, px(L) + 6, Y0, w=0.25, extra='stroke-dasharray="8 1.5 1.5 1.5"')
+    # hartlijn, onderbroken waar de diametertekst staat (de tekst staat links van de maatlijn, zie onder)
+    def _xm_diam(x0, x1):
+        lg = x1 - x0
+        return x0 + (0.22 * lg if lg > 30 else 0.5 * lg)
+    gaten = sorted((px(_xm_diam(x0, x1)) - 4.6, px(_xm_diam(x0, x1)) + 0.6) for x0, x1 in g)
+    xa = px(0) - 6
+    for ga, gb in gaten + [(px(L) + 6, px(L) + 6)]:
+        if ga > xa:
+            lijn(xa, Y0, ga, Y0, w=0.25, extra='stroke-dasharray="8 1.5 1.5 1.5"')
+        xa = max(xa, gb)
     # contour boven en onder
     pts = AM.contour(p)
     for teken_ in (1, -1):
@@ -97,7 +108,13 @@ def teken(p, titel="As", tekeningnr="", materiaal="", d_min=None, schaal=None, s
             lijn(px(x), py(r), px(x), py(-r), w=0.35)
         lijn(px(0), py(seg[0]["diameter_mm"] / 2 - c), px(0), py(-(seg[0]["diameter_mm"] / 2 - c)), w=0.7)
         lijn(px(L), py(seg[-1]["diameter_mm"] / 2 - c), px(L), py(-(seg[-1]["diameter_mm"] / 2 - c)), w=0.7)
-        tekst(px(0) - 2, py(seg[0]["diameter_mm"] / 2) - 5, f"2× {_nl(c)} × 45°", 3, anker="start")
+        # aanhaallijn: van het midden van de afschuining schuin omhoog, dan een korte horizontale lijn met de tekst erop
+        r0 = seg[0]["diameter_mm"] / 2
+        ax, ay = px(c / 2), py(r0 - c / 2)
+        kx, ky = ax + 4, py(r0) - 8
+        el.append(f'<polyline points="{ax:.2f},{ay:.2f} {kx:.2f},{ky:.2f} {kx + 16:.2f},{ky:.2f}" fill="none" stroke="{DONKER}" '
+                  f'stroke-width="0.25" marker-start="url(#pijlz)"/>')
+        tekst(kx + 0.5, ky - 1, f"2× {_nl(c)} × 45°", 3, anker="start")
         maten.append({"maat": "afschuining", "waarde": c})
 
     # spiebanen: gedeeltelijke doorsnede (diepte) en een doorsnede erboven
@@ -106,11 +123,13 @@ def teken(p, titel="As", tekeningnr="", materiaal="", d_min=None, schaal=None, s
         xm, r = (x0 + x1) / 2, seg[k["segment"]]["diameter_mm"] / 2
         a, b2 = xm - k["lengte_mm"] / 2, xm + k["lengte_mm"] / 2
         el.append(f'<polyline points="{px(a):.2f},{py(r):.2f} {px(a):.2f},{py(r - k["diepte_mm"]):.2f} '
-                  f'{px(b2):.2f},{py(r - k["diepte_mm"]):.2f} {px(b2):.2f},{py(r):.2f}" fill="none" stroke="{DONKER}" stroke-width="0.5"/>')
+                  f'{px(b2):.2f},{py(r - k["diepte_mm"]):.2f} {px(b2):.2f},{py(r):.2f}" fill="none" stroke="{DONKER}" stroke-width="0.35" '
+                  f'stroke-dasharray="2 1"/>')                    # verborgen lijn: de spiebaan is niet direct zichtbaar
         letter = "BCDEFG"[j]
         # doorsnedelijn
         for yy in (py(r) - 4, py(-r) + 4):
             lijn(px(xm), yy - 2.5 if yy < Y0 else yy, px(xm), yy if yy < Y0 else yy + 2.5, w=0.7)
+        lijn(px(xm), py(r) - 4, px(xm), py(-r) + 4, w=0.2, extra='stroke-dasharray="6 1 1 1"')   # snijlijn (dun)
         tekst(px(xm) + 2, py(r) - 6, letter, 3.5)
         # de doorsnede zelf, boven het aanzicht
         cx, cy, R = px(xm), 38, s * r
@@ -122,8 +141,9 @@ def teken(p, titel="As", tekeningnr="", materiaal="", d_min=None, schaal=None, s
                 f'L {cx + hb:.2f} {cy - R2 + t:.2f} L {cx - hb:.2f} {cy - R2 + t:.2f} Z')
         el.append(f'<path d="{boog}" fill="url(#arcering)" stroke="{DONKER}" stroke-width="0.5"/>')
         lijn(cx - R2 - 3, cy, cx + R2 + 3, cy, w=0.2, extra='stroke-dasharray="4 1 1 1"')
+        lijn(cx, cy - R2 - 3, cx, cy + R2 + 3, w=0.2, extra='stroke-dasharray="4 1 1 1"')
         sf = s * f
-        tekst(cx, cy + R2 + 5, f"{letter}–{letter} (" + (f"{_nl(round(sf, 1))}:1" if sf >= 1 else f"1:{_nl(round(1 / sf, 1))}") + ")", 3.2)
+        tekst(cx, cy + R2 + 7.5, f"{letter}–{letter} (" + (f"{_nl(round(sf, 1))}:1" if sf >= 1 else f"1:{_nl(round(1 / sf, 1))}") + ")", 3.2)
         tekst(cx + R2 + 2, cy - R2 + t / 2 + 1, f"t1 = {_nl(k['diepte_mm'])}", 3, BLAUW, anker="start")
         tekst(px(xm), py(r) - 10 if j % 2 == 0 else py(r) - 14,
               f"spiebaan {_nl(k['breedte_mm'])} × {_nl(k['lengte_mm'])}", 3, BLAUW)
@@ -156,6 +176,8 @@ def teken(p, titel="As", tekeningnr="", materiaal="", d_min=None, schaal=None, s
 
     defs = (f'<defs><marker id="pijl" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" '
             f'orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="{BLAUW}"/></marker>'
+            f'<marker id="pijlz" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" '
+            f'orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="{DONKER}"/></marker>'
             f'<pattern id="arcering" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
             f'<line x1="0" y1="0" x2="0" y2="2" stroke="{DONKER}" stroke-width="0.25"/></pattern></defs>')
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {B} {H}" width="{B}mm" height="{H}mm" '

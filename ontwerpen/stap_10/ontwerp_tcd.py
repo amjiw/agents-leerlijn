@@ -4,7 +4,7 @@
   python ontwerp_tcd.py --opdracht varianten/opdracht_03.json --map uitvoer/student_03
   python ontwerp_tcd.py --model claudecode
 
-De keten (elke stap uit het spoor, nu achter elkaar):
+De keten (elke stap uit de route, nu achter elkaar):
   1. de ontwerpagent zoekt de lichtste as binnen de eisen (O8; het model kiest, code rekent)
   2. sterkteberekening, lager- en spiekeuze met bron (O1, O4)
   3. FEM-verificatie met poort (O6)
@@ -138,7 +138,7 @@ def sectie_verantwoording(log, status, model_naam, seconden):
                 "vul prijzen.json in" if k is None else f"{k:.3f} (valuta uit prijzen.json)")])
             + "<p class='klein'>Het taalmodel deed alleen de keuzes in de optimalisatie. Berekeningen, catalogus- en "
               "normwaarden, FEM, tekening en alle controles zijn code. Hoofdstuk 9 (vrijgave) is voor een mens. "
-              "Alle opdrachten in dit spoor zijn fictief.</p>")
+              "Alle opdrachten in deze route zijn fictief.</p>")
 
 
 if __name__ == "__main__":

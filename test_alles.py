@@ -1,4 +1,4 @@
-"""test_alles.py - voor beheer (beide sporen): alle uitwerkingen slagen, en alle startbestanden falen (met tips) tot je ze invult.
+"""test_alles.py - voor beheer (beide routes): alle uitwerkingen slagen, en alle startbestanden falen (met tips) tot je ze invult.
 
   python test_alles.py
 """

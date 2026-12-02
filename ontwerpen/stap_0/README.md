@@ -57,7 +57,7 @@ Stoppen doe je met Ctrl+C in de terminal.
 | d<sub>min</sub> | statische sterkteberekening | O1 |
 | TCD | elke stap schrijft een hoofdstuk in `ontwerpen/mijn_ontwerp/` | alle |
 
-De kern van het ontwerpspoor: **het taalmodel kiest, de code rekent, tekent en controleert.** Wat je hier met de
+De kern van de ontwerproute: **het taalmodel kiest, de code rekent, tekent en controleert.** Wat je hier met de
 hand doet, gaat een agent straks zelf doen, met dezelfde tools en dezelfde controles.
 
 **Klaar?** Ga naar `../stap_1/README.md`.

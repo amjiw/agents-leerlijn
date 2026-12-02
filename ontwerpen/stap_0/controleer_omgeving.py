@@ -1,4 +1,4 @@
-"""controleer_omgeving.py - stap O0: staat alles klaar voor het ontwerpspoor?
+"""controleer_omgeving.py - stap O0: staat alles klaar voor de ontwerproute?
 
   python controleer_omgeving.py
 """
@@ -21,13 +21,13 @@ def meld(ok, tekst, hulp=""):
     fouten += not ok
 
 
-print("Stap O0: controle van je omgeving (ontwerpspoor)")
+print("Stap O0: controle van je omgeving (ontwerproute)")
 meld(sys.version_info >= (3, 10), f"Python {sys.version.split()[0]} (3.10 of nieuwer nodig)",
      "installeer Python 3.12 via python.org en vink 'Add python.exe to PATH' aan")
 for f in ["kern/asmodel.py", "kern/tekening.py", "kern/tcd.py", "kern/opdracht.json", "kern/viewer.js",
           "kern/vendor/three.r128.min.js", "kern/vendor/OrbitControls.r128.js", "stap_0/live.html"]:
     meld((ONTWERPEN / f).exists(), f"bestand ontwerpen/{f}", "pak de zip opnieuw uit; laat de mappenstructuur intact")
-meld((ONTWERPEN.parent / "gedeeld" / "model.py").exists(), "bestand gedeeld/model.py (gedeeld met het spoor Beoordelen)",
+meld((ONTWERPEN.parent / "gedeeld" / "model.py").exists(), "bestand gedeeld/model.py (gedeeld met de route Beoordelen)",
      "pak de hele map agents-leerlijn uit, niet alleen de map ontwerpen")
 
 try:

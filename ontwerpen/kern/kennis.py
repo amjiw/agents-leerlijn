@@ -1,4 +1,4 @@
-"""kennis.py - de kennisbank van het ontwerpspoor (referentie; in stap O4 bouw je kies_lager en kies_spie zelf).
+"""kennis.py - de kennisbank van de ontwerproute (referentie; in stap O4 bouw je kies_lager en kies_spie zelf).
 
 Bronnen in kern/kennis/: ontwerpregels.md (passages met een kop), lagers.json, spieen.json, componenten.json en de
 materiaaltabel uit materiaal/. Elk antwoord noemt zijn bron, zodat het TCD kan verwijzen.

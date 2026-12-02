@@ -37,7 +37,7 @@ Probeer tussendoor: `python mijn_agent.py`. Controleer daarna:
 python controleer.py
 ```
 
-**Route B (met een coding-agent).** Vraag bijvoorbeeld: *"Vul alleen TODO 1 in mijn_agent.py in. Leg daarna in drie
+**Werkwijze B (met een coding-agent).** Vraag bijvoorbeeld: *"Vul alleen TODO 1 in mijn_agent.py in. Leg daarna in drie
 zinnen uit wat je deed."* Lees de code, draai `controleer.py`, en ga dan pas naar TODO 2.
 
 ## Waarom het stopwoord? (de belangrijkste les van deze stap)

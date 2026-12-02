@@ -1,4 +1,4 @@
-"""maak_tcd.py - maakt de fictieve TCD's van het basisspoor: versie 1.0 (stap 5), de evaluatieset met het
+"""maak_tcd.py - maakt de fictieve TCD's van de basisroute: versie 1.0 (stap 5), de evaluatieset met het
 verwachte oordeel per rubriccriterium (stap 8) en een TCD met een verstopte instructie (stap 9).
 
 Het verwachte oordeel rekent deze code zelf uit met de formules: onafhankelijk van de tools van de agent.

@@ -10,7 +10,7 @@ Duur: ongeveer 1 uur (het meeste is installeren).
 3. **De map `leerlijn`** uitpakken op een plek die je terugvindt, bijvoorbeeld `Documenten/leerlijn`.
 4. Open een terminal in die map (in VS Code: *Terminal → New Terminal*) en installeer twee bibliotheken:
    `pip install mcp anthropic`. De eerste heb je in stap 3 nodig, de tweede alleen als je Claude via de API gebruikt.
-5. Optioneel, voor route B en voor het abonnement-model: **Claude Code** (zie de installatie-instructie van Anthropic),
+5. Optioneel, voor werkwijze B en voor het abonnement-model: **Claude Code** (zie de installatie-instructie van Anthropic),
    daarna één keer `claude` starten en inloggen.
 
 ## 2. Controleren

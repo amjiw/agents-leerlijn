@@ -4,7 +4,7 @@
   python mijn_agent.py --model claudecode  probeer je agent met een echt model
 
 Kom je er niet uit? Kijk in uitwerking/agent.py, of laat je coding-agent één TODO tegelijk invullen en
-leg daarna zelf uit wat de regel doet (route B, zie README).
+leg daarna zelf uit wat de regel doet (werkwijze B, zie README).
 """
 import json
 import math

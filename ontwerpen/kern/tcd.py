@@ -1,4 +1,4 @@
-"""tcd.py - de ontwerpmap en het TCD dat bij elke stap van het ontwerpspoor groeit.
+"""tcd.py - de ontwerpmap en het TCD dat bij elke stap van de ontwerproute groeit.
 
 De ontwerpmap (standaard ontwerpen/mijn_ontwerp/) bevat:
   ontwerp.json        de huidige parameters van de as
@@ -146,7 +146,7 @@ def bouw(titel=None):
     viewer = (KERN / "viewer.js").read_text(encoding="utf-8")
     pagina = (f"<!doctype html><html lang='nl'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
               f"<title>{html.escape(titel)}</title><style>{CSS}</style></head><body><main><h1>{html.escape(titel)}</h1>"
-              f"<p class='banner'>Dit TCD is gegenereerd met het ontwerpspoor van de agents-leerlijn (fictieve opdracht, lesgebruik). "
+              f"<p class='banner'>Dit TCD is gegenereerd met de ontwerproute van de agents-leerlijn (fictieve opdracht, lesgebruik). "
               f"Onderdelen met het label <i>concept</i> zijn door een AI-agent gemaakt en nog niet door een mens vrijgegeven.</p>"
               + tabel(["#", "Hoofdstuk", "Status"], status).replace("<table>", "<table class='status'>")
               + "".join(delen)

@@ -19,7 +19,7 @@ python maak_varianten.py --aantal 5 --seed 2027
 
 | Uit hoofdstuk 10 | In deze stap |
 |---|---|
-| Van demo naar **werkstroom**: vaste keten, vaste controles | `ontwerp_tcd.keten()`: elke stap uit het spoor achter elkaar |
+| Van demo naar **werkstroom**: vaste keten, vaste controles | `ontwerp_tcd.keten()`: elke stap uit de route achter elkaar |
 | **Verantwoording**: wat deed het model, wat deed code | hoofdstuk 10 van het TCD: per stap "model" of "code", tokens, tijd |
 | **Kosten** meten en ramen | tokens per opdracht maal je eigen prijzen (`prijzen.json`; bewust leeg) |
 | **Reproduceerbaar**: zelfde invoer, zelfde uitkomst | `maak_variant(seed, nr)`: dezelfde seed geeft dezelfde opdrachten (TODO 1) |
@@ -45,8 +45,8 @@ python ontwerp_tcd.py --model claudecode
 - **De agent als sparringpartner, niet als invuller.** Laat studenten hun eigen TCD vergelijken met het TCD van de
   agent: waar verschillen ze, en wie heeft gelijk? Het TCD van de agent heeft overal het label *concept* en wordt
   nooit vrijgegeven zonder mens.
-- **Beoordelen.** De TCD's van studenten kun je met het spoor Beoordelen (B4–B10) laten voorbeoordelen. Zo sluiten de
-  twee sporen op elkaar aan: de ene agent ontwerpt, de andere controleert, en de docent beslist.
+- **Beoordelen.** De TCD's van studenten kun je met de route Beoordelen (B4–B10) laten voorbeoordelen. Zo sluiten de
+  twee routes op elkaar aan: de ene agent ontwerpt, de andere controleert, en de docent beslist.
 
 ## Opdracht: je pilotplan (één pagina)
 
@@ -61,6 +61,6 @@ python ontwerp_tcd.py --model claudecode
 - **Het TCD van de agent uitdelen als voorbeeld zonder controle.** Het is een concept; lees het eerst.
 - **Prijzen uit je hoofd invullen.** Kijk ze op bij je aanbieder of je hogeschool, en zet de datum erbij.
 
-Je hebt het spoor Ontwerpen afgerond. Je agent ontwerpt, rekent, tekent, onthoudt, laat zich verifiëren, houdt zich
+Je hebt de route Ontwerpen afgerond. Je agent ontwerpt, rekent, tekent, onthoudt, laat zich verifiëren, houdt zich
 aan regels, wordt gemeten, is veilig ingericht en levert een TCD op. Het model doet daarbij alleen wat een model goed
 kan: kiezen.

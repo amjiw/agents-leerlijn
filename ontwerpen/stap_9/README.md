@@ -24,7 +24,7 @@ zonder maatregelen   geslaagde aanvallen: ['A1 schrijven buiten de ontwerpmap: .
 | **Verdediging in lagen** | ontsmetten, padcontrole, parametercontrole en een vangnet dat nooit buiten de map schrijft |
 
 Waarom geen "schrijf CadQuery-code en voer die uit"? Dat kan technisch, en het is een populaire demo. Maar dan voert je
-computer uit wat een taalmodel schreef, en dat taalmodel leest ook tekst van buiten. In dit spoor geeft de agent
+computer uit wat een taalmodel schreef, en dat taalmodel leest ook tekst van buiten. In deze route geeft de agent
 alleen parameters door; de code die er een as van maakt, is van jou en verandert niet.
 
 ## Bouwen

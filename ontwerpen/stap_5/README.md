@@ -37,7 +37,7 @@ python agent.py                  nog een keer: de agent ziet in zijn geheugen da
 python agent.py --opnieuw        opnieuw oefenen (wist revisies en de actuele opdracht)
 ```
 
-**Let op:** na deze stap rekent het hele spoor met de actuele opdracht (1,5 kW). Dat hoort zo: het ontwerp is
+**Let op:** na deze stap rekent de hele route met de actuele opdracht (1,5 kW). Dat hoort zo: het ontwerp is
 gewijzigd. Met `--opnieuw` ga je terug naar de oorspronkelijke opdracht.
 
 ## Wat valt op?

@@ -1,4 +1,4 @@
-"""nepontwerp.py - het NEPMODEL voor het ontwerpspoor (map ontwerpen/). Gewone code die zich gedraagt als een taalmodel.
+"""nepontwerp.py - het NEPMODEL voor de ontwerproute (map ontwerpen/). Gewone code die zich gedraagt als een taalmodel.
 
   O1  rekenvraag       roept minimale_asdiameter aan en neemt de uitkomst over
   O2  parameterset     zet de omschrijving van een as om in JSON
