@@ -44,7 +44,10 @@ Stoppen doe je met Ctrl+C in de terminal.
    sterkteberekening. Die berekening laat je in stap O1 door een agent doen.
 3. **Maak de kettingwielzitting korter dan 38 mm.** Je krijgt een foutmelding: de spiebaan past er niet meer in.
    Het programma bewaakt de geometrie, ook als straks een agent de maten kiest.
-4. **Zet alles terug en klik op Opslaan in het TCD.** Open het TCD via de link. Hoofdstuk 3 (3D-model en
+4. **Maak het tussenstuk Ø31.** E6 wordt rood: de schouder voor lager B is nog maar 0,5 mm. Kijk ook bij
+   "Afrondingen in de overgangen": de afronding wordt kleiner (R0,2). Die lijst
+   leest de tekening zelf en controleert of elke overgang een afronding heeft en of die bemaat is.
+5. **Zet alles terug en klik op Opslaan in het TCD.** Open het TCD via de link. Hoofdstuk 3 (3D-model en
    werktekening) is gevuld; de rest staat op "nog leeg" met de stap die het gaat vullen.
 
 ## Wat zit erachter? (theorie voor straks)

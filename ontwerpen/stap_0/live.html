@@ -48,6 +48,9 @@ button.licht{background:#fff;color:var(--blauw)}.knoppen{display:flex;gap:8px;fl
     <h2 style="margin-top:12px">Eisen uit de opdracht</h2>
     <ul class="eisen" id="eisen"></ul>
     <p class="klein">Rood in het model en op de tekening: diameter kleiner dan d<sub>min</sub> uit de sterkteberekening.</p>
+    <h2 style="margin-top:12px">Afrondingen in de overgangen</h2>
+    <p class="klein">Gecontroleerd op de tekening zelf: staat er in elke overgang een afronding, en is die bemaat?</p>
+    <ul class="eisen" id="afrondingen"></ul>
     <h2 style="margin-top:12px">Werktekening</h2>
     <div id="tekening"></div>
   </div>
@@ -111,6 +114,11 @@ function toon(d) {
     `<div>d<sub>min</sub> (sterkte)<b>${nl(INFO.d_min)} mm</b></div>`;
   document.getElementById("eisen").innerHTML = d.eisen.map(e =>
     `<li><span class="${e.ok ? "ok" : "nok"}">${e.ok ? "✔" : "✘"}</span> <b>${e.id}</b> ${e.toelichting}</li>`).join("");
+  document.getElementById("afrondingen").innerHTML = (d.afrondingen || []).map(a => {
+    const ok = a.afronding && a.bemaat;
+    const wat = !a.afronding ? "geen afronding" : !a.bemaat ? "niet bemaat" : "afronding getekend en bemaat";
+    return `<li><span class="${ok ? "ok" : "nok"}">${ok ? "✔" : "✘"}</span> <b>x = ${nl(a.x, 1)} mm</b> ${wat}: ${a.toelichting}</li>`;
+  }).join("") || "<li>geen overgangen</li>";
 }
 
 document.getElementById("opslaan").onclick = async () => {

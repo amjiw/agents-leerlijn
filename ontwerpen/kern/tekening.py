@@ -64,7 +64,7 @@ def teken(p, titel="As", tekeningnr="", materiaal="", d_min=None, schaal=None, s
     tekst(tx + 112, ty + 6.5, f"Tekeningnr. {tekeningnr}", 3.2, anker="start")
     tekst(tx + 2, ty + 15.5, f"Materiaal: {materiaal}", 3.2, anker="start")
     tekst(tx + 112, ty + 15.5, f"Schaal {schaaltekst}", 3.2, anker="start")
-    tekst(tx + 2, ty + 24.5, "Maten in mm · algemene toleranties ISO 2768-m · niet bemaatte afrondingen R" + _nl(p.get("afronding_mm", 1.0)), 2.6, anker="start")
+    tekst(tx + 2, ty + 24.5, "Maten in mm · algemene toleranties ISO 2768-m", 2.6, anker="start")
     tekst(tx + 112, ty + 24.5, "Formaat A3", 3.2, anker="start")
     tekst(tx + 2, ty + 33.5, "Getekend: agent (concept) · gecontroleerd: — · vrijgegeven: —", 2.8, anker="start")
     # projectiesymbool (Europese projectie): kegel van opzij en cirkels
@@ -111,10 +111,11 @@ def teken(p, titel="As", tekeningnr="", materiaal="", d_min=None, schaal=None, s
             else:
                 d.append(f"{'M' if not d else 'L'} {px(x):.2f} {yv(r):.2f}")
         el.append(f'<path d="{" ".join(d)}" fill="none" stroke="{DONKER}" stroke-width="0.7"/>')
-    # afrondingen kleiner dan de algemene straal krijgen een eigen maat met aanhaallijn
-    R_alg = p.get("afronding_mm", 1.0)
+    # elke afronding krijgt een eigen maat met aanhaallijn (een algemene noot in het titelblok zie je naast de as niet)
     for a in afr.values():
-        if 0 < a["R"] < R_alg:
+        if a["R"] == 0:
+            tekst(px(a["x"]), py(a["r_klein"] + a["h"]) - 16, "geen afronding mogelijk", 2.6, ROOD)
+        else:                                     # elke afronding krijgt een eigen maat
             dx = -1 if a["kant"] == "links" else 1
             hoek = math.radians(45)
             ax = px(a["x"] + dx * a["R"] * (1 - math.cos(hoek)))
@@ -243,4 +244,33 @@ def maatcontrole(p, maten, nt=None):
         else:
             continue                                     # spiebanen en afschuining: zie de doorsnede op de tekening
         uit.append({"maat": naam, "tekening": w, "gemeten": gem, "ok": gem is not None and abs(gem - w) < 0.02 * max(1, w / 50)})
+    return uit
+
+
+def afrondingscontrole(p, svg):
+    """Leest de tekening (SVG) en controleert per overgang tussen twee diameters:
+    1. staat er in de contour een afronding met de juiste straal (boven en onder)?
+    2. is die straal bemaat met een eigen maat "R.." op de tekening?
+    Geeft een lijst {"x", "R", "afronding", "bemaat", "toelichting"}."""
+    import re
+    afr = AM.afrondingen(p)
+    m = re.search(r">Schaal ([0-9:,]+)<", svg)
+    s = SCHALEN.get(m.group(1), 1) if m else 1
+    paden = [d for d in re.findall(r'<path d="([^"]+)" fill="none" stroke="[^"]+" stroke-width="0.7"', svg)]
+    stralen = [[round(float(r) / s, 2) for r in re.findall(r"A ([\d.]+) [\d.]+ 0 0 [01]", d)] for d in paden]
+    verwacht = [a["R"] for a in afr if a["R"] > 0]
+    maten = re.findall(r">R([0-9,]+)<", svg)
+    nodig = {}
+    uit, k = [], 0
+    for a in afr:
+        R = a["R"]
+        if R == 0:
+            uit.append({"x": a["x"], "R": 0, "afronding": False, "bemaat": False, "toelichting": a["reden"]})
+            continue
+        getekend = len(stralen) >= 2 and all(len(z) > k and abs(z[k] - R) < 0.01 for z in stralen[:2])
+        k += 1
+        nodig[_nl(R)] = nodig.get(_nl(R), 0) + 1          # elke overgang met deze straal heeft een eigen maat nodig
+        bemaat = maten.count(_nl(R)) >= nodig[_nl(R)]
+        uit.append({"x": a["x"], "R": R, "afronding": getekend, "bemaat": bemaat,
+                    "toelichting": f"R{_nl(R)}; {a['reden']}"})
     return uit

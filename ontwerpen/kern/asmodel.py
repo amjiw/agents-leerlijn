@@ -136,8 +136,13 @@ def afrondingen(p):
         grens = min(R0, h / 2, ruimte - 1)
         R = max([r for r in NORMSTRALEN if r <= grens + 1e-9], default=0)
         reden = ("past" if R >= R0 else
-                 f"verkleind: schouder {h:g} mm hoog, hoogstens de helft" if h / 2 < R0 else
+                 f"verkleind: schouder {h:g} mm hoog, hoogstens de helft".replace(".", ",") if h / 2 < R0 else
                  "verkleind: te dicht bij de spiebaan")
+        if R == 0:            # lage overgang (bijvoorbeeld een montagestap): dan toch een kleine afronding, hoogstens h
+            R = max([r for r in NORMSTRALEN if r <= min(R0, h, ruimte - 1) + 1e-9], default=0)
+            reden = (f"kleine afronding: overgang maar {h:g} mm hoog (geen aanlegvlak)".replace(".", ",") if R else
+                     f"geen afronding mogelijk: overgang {h:g} mm hoog".replace(".", ",") if h < NORMSTRALEN[0] else
+                     "geen afronding mogelijk: spiebaan te dicht bij de overgang")
         uit.append({"x": x, "segment_klein": klein, "kant": "links" if klein == i else "rechts",
                     "r_klein": seg[klein]["diameter_mm"] / 2, "h": h, "R_gewenst": R0, "R": R, "reden": reden})
     return uit

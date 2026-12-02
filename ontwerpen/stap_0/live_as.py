@@ -43,7 +43,8 @@ def bereken(p):
     kleuren = {i: ROOD for i, s in enumerate(p["segmenten"]) if s["diameter_mm"] < D_MIN}
     svg, _ = TK.teken(p, OPD["naam"], OPD["tekeningnr"], OPD["materiaal"], D_MIN)
     return {"fouten": [], "net": AM.net(p, kleuren=kleuren), "massa": AM.massa(p), "svg": svg,
-            "eisen": EI.controleer(p, OPD, D_MIN), "posities": AM.lagerposities(p)}
+            "eisen": EI.controleer(p, OPD, D_MIN), "posities": AM.lagerposities(p),
+            "afrondingen": TK.afrondingscontrole(p, svg)}
 
 
 def opslaan(p):
